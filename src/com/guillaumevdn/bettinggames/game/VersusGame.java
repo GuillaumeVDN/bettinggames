@@ -13,9 +13,8 @@ import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
@@ -98,6 +97,14 @@ public abstract class VersusGame extends Game implements Listener {
 					}
 					// take money
 					GCore.inst().getVaultIntegration().take(player, value);
+					// refund previous game if had created one
+					Bet playerBet = getBet(player);
+					if (!playerBet.isEmpty()) {
+						playerBet.give(player);
+					}
+					players.remove(player);
+					updateMainGUIPlayerItem(player);
+					players.remove(player);
 					// start game
 					start(betPlayer, player);
 					return true;
@@ -115,6 +122,7 @@ public abstract class VersusGame extends Game implements Listener {
 	public void start(OfflinePlayer player1, OfflinePlayer player2) {
 		Bet bet = players.containsKey(player1) ? getBet(player1) : (players.containsKey(player2) ? getBet(player2) : null);
 		if (bet != null) {
+			// start game
 			BettingGames.inst().getChatInputs().remove(player1);
 			BettingGames.inst().getChatInputs().remove(player2);
 			players.remove(player1);
