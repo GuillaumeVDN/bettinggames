@@ -156,7 +156,7 @@ enchant_multipliers:
     4: 2.5
     5: 3.0
 
-# Money value for every PyrCore material type (per unit) (www.guillaumevdn.com)
+# Money value for every GCore material type (per unit) (www.guillaumevdn.com)
 # By default every material has a default value of 1.5625$/unit (100$/stack)
 # Depending on your server, it could be interesting to remove lots of those materials (for example disallow cobblestone or dirt bets),
 #  or adjust them to your server's economy
