@@ -1,0 +1,280 @@
+#----------------------------------------------------------------------------------------------------
+# Configuration file for your games
+#----------------------------------------------------------------------------------------------------
+
+games:
+
+  # draw game : crash
+  example_crash:
+    # game generic settings
+    type: CRASH
+    main_gui_name: 'Crash'
+    gui_name: 'Crash - Running'
+    animation_sound: CLICK
+    win_sound: LEVEL_UP
+    lose_sound: ITEM_BREAK
+    bet_limit: 10000.0
+    bet_min_money: 10.0
+    open_commands:
+      - '/crash'
+    #permission: my.permission
+    bet_money: true
+    bet_items: true
+    # draw game generic settings
+    player_item_lore:
+      - '&7Bet : {bet}'
+      - '&7{items_detail}'
+    draw_delay: 30
+    min_players_to_draw: 1
+    # crash settings
+    crash_chances:
+      - 5.0,1.0,2.0
+      - 35.0,2.0,3.0
+      - 20.0,3.0,4.0
+      - 25.0,4.0,5.0
+      - 10.0,5.0,7.0
+      - 4.0,7.0,10.0
+      - 1.0,10.0,13.0
+    start_value: 0.75
+    step: 0.01
+    animation_ticks: 10
+    animation_reduction_percentage: 10
+
+  # draw game : jackpot
+  example_jackpot:
+    # game generic settings
+    type: JACKPOT
+    main_gui_name: 'Jackpot'
+    gui_name: 'Jackpot - Running'
+    animation_sound: CLICK
+    win_sound: LEVEL_UP
+    lose_sound: ITEM_BREAK
+    bet_limit: 10000.0
+    bet_min_money: 10.0
+    open_commands:
+      - '/jackpot'
+    #permission: my.permission
+    bet_money: true
+    bet_items: true
+    # draw game generic settings
+    player_item_lore:
+      - '&7Bet : {bet}'
+      - '&7{items_detail}'
+    draw_delay: 30
+    min_players_to_draw: 2
+    # jackpot settings
+    animation_time: 7
+    animation_ticks: 2
+    animation_reduction_percentage: 15
+
+  # draw game : wheel
+  example_wheel:
+    # game generic settings
+    type: WHEEL
+    main_gui_name: 'Wheel'
+    gui_name: 'Wheel - Running'
+    animation_sound: CLICK
+    win_sound: LEVEL_UP
+    lose_sound: ITEM_BREAK
+    bet_limit: 10000.0
+    bet_min_money: 10.0
+    open_commands:
+      - '/wheel'
+    #permission: my.permission
+    bet_money: true
+    bet_items: true
+    # draw game generic settings
+    player_item_lore:
+      - '&7Bet : {bet}'
+      - '&7{items_detail}'
+    draw_delay: 30
+    min_players_to_draw: 1
+    # wheel settings
+    choices:
+      red:
+        name: '&cRed'
+        item_type: RED_WOOL
+        item_border_type: RED_STAINED_GLASS_PANE
+        chance: 49
+        multiplicator: 2.0
+      black:
+        name: '&0Black'
+        item_type: BLACK_WOOL
+        item_border_type: BLACK_STAINED_GLASS_PANE
+        chance: 49
+        multiplicator: 2.0
+      green:
+        name: '&aGreen'
+        item_type: GREEN_WOOL
+        item_border_type: GREEN_STAINED_GLASS_PANE
+        chance: 2
+        multiplicator: 10.0
+    animation_time: 7
+    animation_ticks: 2
+    animation_reduction_percentage: 15
+
+  # versus game : coin flip
+  example_coinflip:
+    # game generic settings
+    type: COIN_FLIP
+    main_gui_name: 'Coin flip'
+    gui_name: 'Coin flip - Running'
+    animation_sound: CLICK
+    win_sound: LEVEL_UP
+    lose_sound: ITEM_BREAK
+    bet_limit: 10000.0
+    bet_min_money: 10.0
+    open_commands:
+      - '/coinflip'
+      - '/cf'
+    #permission: my.permission
+    bet_money: true
+    bet_items: true
+    # versus game generic settings
+    player_item_lore:
+      - '&7Bet : {bet}'
+      - '&7{items_detail}'
+      - '&7Click to challenge this player !'
+    # coin flip settings
+    animation_item_1:
+      type: EMERALD
+      amount: 1
+      name: '&2{player}'
+    animation_border_item_1:
+      type: LIME_STAINED_GLASS_PANE
+      amount: 1
+      name: '&2{player}'
+    animation_item_2:
+      type: LAPIS_LAZULI
+      amount: 1
+      name: '&1{player}'
+    animation_border_item_2:
+      type: BLUE_STAINED_GLASS_PANE
+      amount: 1
+      name: '&1{player}'
+    animation_time: 7
+    animation_ticks: 2
+    animation_reduction_percentage: 15
+
+  # versus game : rock paper scissors
+  example_rockpaperscissors:
+    # game generic settings
+    type: ROCK_PAPER_SCISSORS
+    main_gui_name: 'Rock/Paper/scissors'
+    gui_name: 'Rock/Paper/scissors - Running'
+    animation_sound: null
+    win_sound: LEVEL_UP
+    lose_sound: ITEM_BREAK
+    bet_limit: 10000.0
+    bet_min_money: 10.0
+    open_commands:
+      - '/rockpaperscissors'
+      - '/rps'
+    #permission: my.permission
+    bet_money: true
+    bet_items: true
+    # versus game generic settings
+    player_item_lore:
+      - '&7Bet : {bet}'
+      - '&7{items_detail}'
+      - '&7Click to challenge this player !'
+    # rock paper scissors settings
+    rounds: 3
+    max_answer_delay: 15
+    background_item_neutral: GRAY_STAINED_GLASS_PANE
+    background_item_losing: RED_STAINED_GLASS_PANE
+    background_item_winning: GREEN_STAINED_GLASS_PANE
+
+  # solo game : bargamble
+  example_bargamble:
+    # game generic settings
+    type: BARGAMBLE
+    main_gui_name: 'Bargamble'
+    gui_name: ''
+    animation_sound: null
+    win_sound: LEVEL_UP
+    lose_sound: ITEM_BREAK
+    bet_limit: 10000.0
+    bet_min_money: 10.0
+    open_commands:
+      - '/bargamble'
+      - '/bar'
+    #permission: my.permission
+    bet_money: true
+    bet_items: true
+    # bargamble settings
+    gui_items:
+      10:
+        bargamble_item: true
+        potion_type: FIRE_RESISTANCE
+        cost: 100.0
+        chances:
+          - 20.0,75.0,90.0
+          - 20.0,90.0,115.0
+          - 15.0,115.0,135.0
+          - 10.0,135.0,150.0
+          - 4.0,150.0,175.0
+          - 1.0,175.0,200.0
+        slot: 10
+        name: '&aAmazing potion'
+        lore:
+          - '&7This costs 100$.'
+          - ' '
+          - '&7Chances :'
+          - '&c75% &7to &c90% &7back : 20%'
+          - '&c90% &7to &a115% &7back : 20%'
+          - '&a115% &7to &a135% &7back : 20%'
+          - '&a135% &7to &a150% &7back : 10%'
+          - '&a150% &7to &a175% &7back : 4%'
+          - '&a150% &7to &a200% &7back : 1%'
+          - ' '
+      11:
+        bargamble_item: false
+        slot: 11
+        type: GLASS
+        name: '&7Just a display item'
+
+  # solo game : upgrade
+  example_upgrade:
+    # game generic settings
+    type: UPGRADE
+    main_gui_name: 'Upgrade'
+    gui_name: ''
+    animation_sound: null
+    win_sound: LEVEL_UP
+    lose_sound: ITEM_BREAK
+    bet_limit: 1
+    open_commands:
+      - '/upgrade'
+    #permission: my.permission
+    bet_money: true
+    bet_items: true
+    # upgrade settings
+    gui_items:
+      10:
+        upgrade_item: true
+        main_item:
+          type: DIAMOND_SWORD
+          slot: 10
+        results:
+          10:
+            cost: 500.0
+            chance: 65.0
+            item:
+              type: DIAMOND_SWORD
+              slot: 10
+              enchants:
+                - DAMAGE_ALL,1
+          11:
+            cost: 1500.0
+            chance: 40.0
+            item:
+              type: DIAMOND_SWORD
+              slot: 11
+              enchants:
+                - DAMAGE_ALL,3
+      11:
+        bargamble_item: false
+        slot: 11
+        type: GLASS
+        name: '&7Just a display item'

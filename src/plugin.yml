@@ -1,0 +1,31 @@
+# Display
+name: BettingGames
+author: GuillaumeVDN
+description: 'Bet, play and win !'
+website: www.guillaumevdn.com
+# Techy
+version: 1.7.0
+api-version: 1.13
+main: com.guillaumevdn.bettinggames.BettingGames
+depend: [GCore,Vault]
+# Commands
+commands:
+  bettinggames:
+    aliases: [betgames,betting,bet,bg,casino]
+    description: 'Bet, play and win !'
+# Permissions
+permissions:
+  bettinggames.*:
+    default: op
+  bettinggames.admin:
+    default: op
+  bettinggames.command.*:
+    default: op
+  bettinggames.command.menu:
+    default: true
+  bettinggames.command.menu.others:
+    default: op
+  bettinggames.command.top:
+    default: true
+  bettinggames.command.withdraw:
+    default: true
