@@ -13,7 +13,6 @@ import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
@@ -102,9 +101,12 @@ public class Bet {
 			if (units == 1) {
 				newItems.add(item);
 			} else if (units > 1) {
-				ItemStack it = item.clone();
-				it.setAmount(units);
-				newItems.add(it);
+				while (units > 0) {
+					ItemStack it = item.clone();
+					it.setAmount(units >= item.getMaxStackSize() ? item.getMaxStackSize() : units);
+					units -= it.getAmount();
+					newItems.add(it);
+				}
 			}
 			// split
 			double split = multiplicator - units;

@@ -15,7 +15,6 @@ import com.guillaumevdn.bettinggames.game.DrawGame;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
@@ -81,7 +80,7 @@ public class GameJackpot extends DrawGame {
 		}
 		for (OfflinePlayer player : getRunningPlayers().keySet()) {
 			Bet bet = getRunningBet(player);
-			for (BigDecimal i = BigDecimal.ZERO; i.compareTo(bet.getValue().divide(minValue)) < 0; i.add(BigDecimal.ONE)) chances.add(player);
+			for (BigDecimal i = BigDecimal.ZERO; i.compareTo(bet.getValue().divide(minValue, BigDecimal.ROUND_HALF_UP)) < 0; i.add(BigDecimal.ONE)) chances.add(player);
 		}
 		Collections.shuffle(chances);
 		// create GUI and open it
