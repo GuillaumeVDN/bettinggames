@@ -80,7 +80,10 @@ public class GameJackpot extends DrawGame {
 		}
 		for (OfflinePlayer player : getRunningPlayers().keySet()) {
 			Bet bet = getRunningBet(player);
-			for (BigDecimal i = BigDecimal.ZERO; i.compareTo(bet.getValue().divide(minValue, BigDecimal.ROUND_HALF_UP)) < 0; i.add(BigDecimal.ONE)) chances.add(player);
+			BigDecimal divid = bet.getValue().divide(minValue, BigDecimal.ROUND_HALF_UP);
+			for (BigDecimal i = BigDecimal.ZERO; i.compareTo(divid) < 0; i = i.add(BigDecimal.ONE)) {
+				chances.add(player);
+			}
 		}
 		Collections.shuffle(chances);
 		// create GUI and open it
