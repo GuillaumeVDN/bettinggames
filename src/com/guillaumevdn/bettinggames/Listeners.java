@@ -13,18 +13,18 @@ import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.bettinggames.game.Game;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.game.type.GameBargamble;
-import com.guillaumevdn.bettinggames.game.type.GameWheel;
 import com.guillaumevdn.bettinggames.game.type.GameBargamble.BargambleChance;
 import com.guillaumevdn.bettinggames.game.type.GameBargamble.BargambleItem;
+import com.guillaumevdn.bettinggames.game.type.GameWheel;
 import com.guillaumevdn.bettinggames.game.type.GameWheel.Choice;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class Listeners implements Listener {
@@ -71,14 +71,20 @@ public class Listeners implements Listener {
 	}
 
 	@EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
-	public void event(AsyncPlayerChatEvent event) {
+	public void event(final AsyncPlayerChatEvent event) {
 		// chat input
 		if (BettingGames.inst().getChatInputs().containsKey(event.getPlayer())) {
-			BettingGames.inst().getChatInputs().remove(event.getPlayer()).onChat(event.getPlayer(), Utils.format(event.getMessage()));
 			event.setCancelled(true);
 			event.getRecipients().clear();
 			event.setMessage("");
 			event.setFormat("");
+			// sync to continue
+			new BukkitRunnable() {
+				@Override
+				public void run() {
+					BettingGames.inst().getChatInputs().remove(event.getPlayer()).onChat(event.getPlayer(), Utils.format(event.getMessage()));
+				}
+			}.runTask(BettingGames.inst());
 			return;
 		}
 	}
