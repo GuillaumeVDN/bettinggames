@@ -15,7 +15,7 @@ import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
-
+import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
@@ -233,7 +233,7 @@ public abstract class DrawGame extends Game implements Listener {
 		List<OfflinePlayer> pls = Utils.asList(players.keySet());
 		players.clear();
 		for (OfflinePlayer pl : pls) {
-			BettingGames.inst().getChatInputs().remove(pl);
+			GCore.inst().getChatInputs().remove(pl);
 			updateMainGUIPlayerItem(pl);
 		}
 		players.clear();// re-clear it another time because updateMainGUIPlayerItem fills it (getBets() create an empty bet in the list). TODO : change this because it's trash

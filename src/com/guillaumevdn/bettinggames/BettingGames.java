@@ -23,8 +23,6 @@ import com.guillaumevdn.bettinggames.game.GameManager;
 import com.guillaumevdn.bettinggames.gui.GuiManager;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BetItemsManager;
-import com.guillaumevdn.bettinggames.util.ChatInput;
-
 import com.guillaumevdn.gcore.lib.GPlugin;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.data.DataManager.BackEnd;
@@ -60,7 +58,6 @@ public class BettingGames extends GPlugin implements Listener {
 	private GameManager gameManager;
 	private BetItemsManager betItemsManager;
 	private GuiManager guiManager;
-	private Map<Player, ChatInput> chatInputs = new HashMap<Player, ChatInput>();
 	private Map<Player, GUI> lastGUIs = new HashMap<Player, GUI>();
 
 	// getters
@@ -74,10 +71,6 @@ public class BettingGames extends GPlugin implements Listener {
 
 	public GuiManager getGuiManager() {
 		return guiManager;
-	}
-
-	public Map<Player, ChatInput> getChatInputs() {
-		return chatInputs;
 	}
 
 	public Map<Player, GUI> getLastGUIs() {
