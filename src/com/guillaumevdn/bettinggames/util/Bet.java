@@ -9,11 +9,13 @@ import java.util.UUID;
 
 import org.bukkit.OfflinePlayer;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.util.Utils;
@@ -45,7 +47,7 @@ public class Bet {
 	public BigDecimal getValue() {
 		BigDecimal value = money;
 		for (ItemStack item : items) {
-			value.add(BettingGames.inst().getBetItemsManager().getStackValue(item));
+			value = value.add(BettingGames.inst().getBetItemsManager().getStackValue(item));
 		}
 		return value;
 	}
@@ -59,6 +61,31 @@ public class Bet {
 	}
 
 	// methods
+	public void add(Bet other) {
+		money = money.add(other.money);
+		for (ItemStack item : other.items) {
+			items.add(item);
+		}
+	}
+
+	public boolean hasItems(Player player) {
+		for (ItemStack item : items) {
+			if (!GUI.containsItem(player.getInventory(), item, item.getAmount())) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public void takeItems(Player player) {
+		if (items.size() > 0) {
+			for (ItemStack item : items) {
+				GUI.removeItem(player.getInventory(), item, item.getAmount());
+			}
+			player.updateInventory();
+		}
+	}
+
 	public void give(OfflinePlayer player) {
 		give(player, false);
 	}
@@ -166,13 +193,6 @@ public class Bet {
 			}
 		}
 		return description;
-	}
-
-	public void add(Bet other) {
-		money = money.add(other.money);
-		for (ItemStack item : other.items) {
-			items.add(item);
-		}
 	}
 
 }

@@ -88,15 +88,22 @@ public abstract class VersusGame extends Game implements Listener {
 						BGLocale.MSG_BETTINGGAMES_CANTCHALLENGESELF.send(player);
 						return true;
 					}
-					// don't have enough money
-					double balance = GCore.inst().getVaultIntegration().get(player);
-					BigDecimal value = bet.getValue();
-					if (new BigDecimal(balance).compareTo(value) < 0) {
-						GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bet.getValue()));
-						return true;
+					// has items ?
+					if (bet.hasItems(player)) {
+						bet.takeItems(player);
 					}
-					// take money
-					GCore.inst().getVaultIntegration().take(player, value);
+					// no items, money maybe ?
+					else {
+						// don't have enough money
+						double balance = GCore.inst().getVaultIntegration().get(player);
+						BigDecimal value = bet.getValue();
+						if (new BigDecimal(balance).compareTo(value) < 0) {
+							GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bet.getValue()));
+							return true;
+						}
+						// take money
+						GCore.inst().getVaultIntegration().take(player, value);
+					}
 					// refund previous game if had created one
 					Bet playerBet = getBet(player);
 					if (!playerBet.isEmpty()) {
