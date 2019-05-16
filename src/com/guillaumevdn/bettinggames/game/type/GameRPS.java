@@ -249,13 +249,13 @@ public class GameRPS extends VersusGame {
 			Bet bet = getBet().multiply(2D);
 			bet.give(winner.getPlayer());
 			GCore.inst().getData().getStatistics().add("bettinggames_rockpaperscissors_won_" + game.getId(), winner.getPlayer().getUniqueId(), 1);
-			BGLocale.MSG_BETTINGGAMES_RPSWON.send(winner.getPlayer(), "{won}", bet.describe(), "{player}", looser.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
+			BGLocale.MSG_BETTINGGAMES_RPSWON.send(winner.getPlayer(), "{won}", bet.describe(game.isBetMoney(), game.isBetItems()), "{player}", looser.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
 			if (winner.getPlayer().isOnline()) {
 				game.getWinSound().play(winner.getPlayer().getPlayer());
 				BettingGames.inst().getData().getUsers().getElement(winner.getPlayer()).notifyWithdrawal();
 			}
 			// looser
-			BGLocale.MSG_BETTINGGAMES_RPSLOST.send(looser.getPlayer(), "{lost}", getBet().describe(), "{player}", winner.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
+			BGLocale.MSG_BETTINGGAMES_RPSLOST.send(looser.getPlayer(), "{lost}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", winner.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
 			if (looser.getPlayer().isOnline()) game.getLoseSound().play(looser.getPlayer().getPlayer());
 			// stop
 			stop();

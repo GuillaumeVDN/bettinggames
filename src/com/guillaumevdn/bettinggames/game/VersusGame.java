@@ -80,7 +80,7 @@ public abstract class VersusGame extends Game implements Listener {
 		// add new item
 		final Bet bet = getBet(betPlayer);
 		if (!bet.isEmpty()) {
-			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))) {
+			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(isBetMoney(), isBetItems()), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))) {
 				@Override
 				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					// challenge himself

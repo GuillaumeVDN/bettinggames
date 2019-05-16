@@ -118,7 +118,7 @@ public class GameWheel extends DrawGame {
 			bet.add(b);
 		}
 		if (!bet.isEmpty()) {
-			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))));
+			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(isBetMoney(), isBetItems()), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))));
 		}
 	}
 
@@ -180,7 +180,7 @@ public class GameWheel extends DrawGame {
 						if (!bet.isEmpty()) {
 							Bet newBet = bet.multiply(currentChoice.multiplicator);
 							newBet.give(player);
-							BGLocale.MSG_BETTINGGAMES_WHEELWON.send(player, "{won}", newBet.describe(), "{choice}", currentChoice.name);
+							BGLocale.MSG_BETTINGGAMES_WHEELWON.send(player, "{won}", newBet.describe(isBetMoney(), isBetItems()), "{choice}", currentChoice.name);
 							if (player.isOnline()) {
 								getWinSound().play(player.getPlayer());
 								BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
@@ -193,7 +193,7 @@ public class GameWheel extends DrawGame {
 							if (!choice.equals(currentChoice)) {
 								Bet bet = getRunningBet(player, choice.name);
 								if (!bet.isEmpty()) {
-									BGLocale.MSG_BETTINGGAMES_WHEELLOST.send(player, "{lost}", bet.describe(), "{choice}", choice.name);
+									BGLocale.MSG_BETTINGGAMES_WHEELLOST.send(player, "{lost}", bet.describe(isBetMoney(), isBetItems()), "{choice}", choice.name);
 									if (player.isOnline()) getLoseSound().play(player.getPlayer());
 								}
 							}

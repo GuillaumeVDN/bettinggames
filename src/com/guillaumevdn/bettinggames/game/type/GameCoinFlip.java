@@ -149,14 +149,14 @@ public class GameCoinFlip extends VersusGame {
 						// winner
 						Bet bet = getBet().multiply(2D);
 						bet.give(winner);
-						BGLocale.MSG_BETTINGGAMES_COINFLIPWON.send(winner, "{won}", getBet().describe(), "{player}", looser.getName());
+						BGLocale.MSG_BETTINGGAMES_COINFLIPWON.send(winner, "{won}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", looser.getName());
 						if (winner.isOnline()) {
 							game.getWinSound().play(winner.getPlayer());
 							BettingGames.inst().getData().getUsers().getElement(winner).notifyWithdrawal();
 							GCore.inst().getData().getStatistics().add("bettinggames_coinflip_won_" + game.getId(), winner.getUniqueId(), 1);
 						}
 						// looser
-						BGLocale.MSG_BETTINGGAMES_COINFLIPLOST.send(looser, "{lost}", getBet().describe(), "{player}", winner.getName());
+						BGLocale.MSG_BETTINGGAMES_COINFLIPLOST.send(looser, "{lost}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", winner.getName());
 						if (looser.isOnline()) game.getLoseSound().play(looser.getPlayer());
 						// change item and borders
 						gameGUI.removeRegularItem(22, true);

@@ -156,8 +156,16 @@ public class Bet {
 		return new Bet(newMoney, newItems);
 	}
 
-	public String describe() {
-		return BGLocale.MISC_BETTINGGAMES_BETDESCRIPTION.getLines("{money}", Utils.round(money), "{items}", Utils.round(getValue().subtract(getMoney()))).get(0);
+	public String describe(boolean money, boolean items) {
+		if (money && items) {
+			return BGLocale.MISC_BETTINGGAMES_BETDESCRIPTION.getLine("{money}", Utils.round(getMoney()), "{items}", Utils.round(getValue().subtract(getMoney())));
+		} else if (money) {
+			return BGLocale.MISC_BETTINGGAMES_BETDESCRIPTIONMONEY.getLine("{money}", Utils.round(getMoney()));
+		} else if (items) {
+			return BGLocale.MISC_BETTINGGAMES_BETDESCRIPTIONITEMS.getLine("{items}", Utils.round(getValue().subtract(getMoney())));
+		} else {
+			return "/";
+		}
 	}
 
 	public List<String> describeItems() {
