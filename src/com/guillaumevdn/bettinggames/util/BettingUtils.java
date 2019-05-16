@@ -12,14 +12,14 @@ import org.bukkit.scheduler.BukkitRunnable;
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.game.Game;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.lib.util.input.ChatInput;
 
 public class BettingUtils {
 
@@ -91,7 +91,7 @@ public class BettingUtils {
 			}
 			@Override
 			protected boolean onClose(List<Player> players, int pageIndex) {
-				if (players.contains(player) && !BettingGames.inst().getChatInputs().containsKey(player) && game.getPlayers().containsKey(player)) {
+				if (players.contains(player) && !GCore.inst().getChatInputs().containsKey(player) && game.getPlayers().containsKey(player)) {
 					new BukkitRunnable() {
 						@Override
 						public void run() {
@@ -133,7 +133,7 @@ public class BettingUtils {
 				else if (clickType.toString().contains("LEFT")) {
 					// ask amount
 					BGLocale.MSG_BETTINGGAMES_MONEYASK.send(player, "{current}", Utils.round(bet.getMoney()), "{max}", Utils.round(game.getBetLimit()));
-					BettingGames.inst().getChatInputs().put(player, new ChatInput() {
+					GCore.inst().getChatInputs().put(player, new ChatInput() {
 						@Override
 						public void onChat(Player player, String value) {
 							// open the GUI again

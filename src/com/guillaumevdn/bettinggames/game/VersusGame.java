@@ -123,8 +123,8 @@ public abstract class VersusGame extends Game implements Listener {
 		Bet bet = players.containsKey(player1) ? getBet(player1) : (players.containsKey(player2) ? getBet(player2) : null);
 		if (bet != null) {
 			// start game
-			BettingGames.inst().getChatInputs().remove(player1);
-			BettingGames.inst().getChatInputs().remove(player2);
+			GCore.inst().getChatInputs().remove(player1);
+			GCore.inst().getChatInputs().remove(player2);
 			players.remove(player1);
 			players.remove(player2);
 			updateMainGUIPlayerItem(player1);
