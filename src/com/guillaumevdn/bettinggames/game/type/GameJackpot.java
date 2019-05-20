@@ -87,7 +87,7 @@ public class GameJackpot extends DrawGame {
 		}
 		Collections.shuffle(chances);
 		// create GUI and open it
-		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, 26, false);
+		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, GUI.SLOTS_0_TO_26, false);
 		gameGUI.createPage();
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 4, 4, Mat.NETHER_STAR, 1, " ", null)));
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 22, 22, Mat.NETHER_STAR, 1, " ", null)));

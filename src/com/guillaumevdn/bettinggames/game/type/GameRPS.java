@@ -149,7 +149,7 @@ public class GameRPS extends VersusGame {
 		}
 
 		public GUI getGameGUI(Mat bgMat) {
-			GUI gameGUI = new GUI(BettingGames.inst(), game.getGuiName(), 27, 26, true) {
+			GUI gameGUI = new GUI(BettingGames.inst(), game.getGuiName(), 27, GUI.SLOTS_0_TO_26, true) {
 				@Override
 				protected boolean onClose(List<Player> players, int pageIndex) {
 					for (Player player : players) {

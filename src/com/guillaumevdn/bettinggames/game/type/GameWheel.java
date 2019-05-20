@@ -95,7 +95,7 @@ public class GameWheel extends DrawGame {
 	// methods
 	@Override
 	protected void takeBet(Player player) {
-		GUI gui = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_BETNAME.getLine(), Utils.getInventorySize(choices.size()), 53);
+		GUI gui = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_BETNAME.getLine(), Utils.getInventorySize(choices.size()), GUI.SLOTS_0_TO_53);
 		for (final Choice choice : choices.values()) {
 			gui.setRegularItem(new ClickeableItem(new ItemData("choice_" + choice.name, -1, choice.type, 1, "§6" + choice.name, null)) {
 				@Override
@@ -156,7 +156,7 @@ public class GameWheel extends DrawGame {
 		}
 		Collections.shuffle(chances);
 		// create GUI and open it
-		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, 26, false);
+		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, GUI.SLOTS_0_TO_26, false);
 		gameGUI.createPage();
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 4, 4, Mat.NETHER_STAR, 1, " ", null)));
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 22, 22, Mat.NETHER_STAR, 1, " ", null)));

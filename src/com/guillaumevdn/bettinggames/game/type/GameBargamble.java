@@ -124,7 +124,7 @@ public class GameBargamble extends Game implements Listener {
 	@Override
 	public void initializeMainGUI() {
 		// init main GUI
-		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, 44, false) {
+		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, GUI.SLOTS_0_TO_44, false) {
 			@Override
 			protected void onUnregister() {
 				if (animationTask != null) {

@@ -99,7 +99,7 @@ public class GameCrash extends DrawGame {
 		animationRemainingChangeTicks = 20;
 		animationRemainingTicks = lastAnimationTicks = animationTicks;
 		// create GUI and open it
-		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 45, 44, false) {
+		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 45, GUI.SLOTS_0_TO_44, false) {
 			@Override
 			protected boolean onClose(List<Player> players, int pageIndex) {
 				return isRunning();
