@@ -149,7 +149,7 @@ public class GameRPS extends VersusGame {
 		}
 
 		public GUI getGameGUI(Mat bgMat) {
-			GUI gameGUI = new GUI(BettingGames.inst(), game.getGuiName(), 27, 26, true) {
+			GUI gameGUI = new GUI(BettingGames.inst(), game.getGuiName(), 27, GUI.SLOTS_0_TO_26, true) {
 				@Override
 				protected boolean onClose(List<Player> players, int pageIndex) {
 					for (Player player : players) {
@@ -249,13 +249,13 @@ public class GameRPS extends VersusGame {
 			Bet bet = getBet().multiply(2D);
 			bet.give(winner.getPlayer());
 			GCore.inst().getData().getStatistics().add("bettinggames_rockpaperscissors_won_" + game.getId(), winner.getPlayer().getUniqueId(), 1);
-			BGLocale.MSG_BETTINGGAMES_RPSWON.send(winner.getPlayer(), "{won}", bet.describe(), "{player}", looser.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
+			BGLocale.MSG_BETTINGGAMES_RPSWON.send(winner.getPlayer(), "{won}", bet.describe(game.isBetMoney(), game.isBetItems()), "{player}", looser.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
 			if (winner.getPlayer().isOnline()) {
 				game.getWinSound().play(winner.getPlayer().getPlayer());
 				BettingGames.inst().getData().getUsers().getElement(winner.getPlayer()).notifyWithdrawal();
 			}
 			// looser
-			BGLocale.MSG_BETTINGGAMES_RPSLOST.send(looser.getPlayer(), "{lost}", getBet().describe(), "{player}", winner.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
+			BGLocale.MSG_BETTINGGAMES_RPSLOST.send(looser.getPlayer(), "{lost}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", winner.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
 			if (looser.getPlayer().isOnline()) game.getLoseSound().play(looser.getPlayer().getPlayer());
 			// stop
 			stop();

@@ -87,7 +87,7 @@ public class GameJackpot extends DrawGame {
 		}
 		Collections.shuffle(chances);
 		// create GUI and open it
-		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, 26, false);
+		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, GUI.SLOTS_0_TO_26, false);
 		gameGUI.createPage();
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 4, 4, Mat.NETHER_STAR, 1, " ", null)));
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 22, 22, Mat.NETHER_STAR, 1, " ", null)));
@@ -114,7 +114,7 @@ public class GameJackpot extends DrawGame {
 					// winner
 					OfflinePlayer winner = currentPlayer;
 					bet.give(winner);
-					BGLocale.MSG_BETTINGGAMES_JACKPOTWON.send(winner, "{won}", bet.describe());
+					BGLocale.MSG_BETTINGGAMES_JACKPOTWON.send(winner, "{won}", bet.describe(isBetMoney(), isBetItems()));
 					if (winner.isOnline()) {
 						getWinSound().play(winner.getPlayer());
 						GCore.inst().getData().getStatistics().add("bettinggames_jackpot_won_" + getId(), winner.getPlayer().getUniqueId(), 1);
@@ -124,7 +124,7 @@ public class GameJackpot extends DrawGame {
 					for (OfflinePlayer player : getRunningPlayers().keySet()) {
 						if (!player.equals(currentPlayer)) {
 							OfflinePlayer looser = player;
-							BGLocale.MSG_BETTINGGAMES_JACKPOTLOST.send(looser, "{lost}", getRunningBet(looser).describe(), "{winner}", winner.getName());
+							BGLocale.MSG_BETTINGGAMES_JACKPOTLOST.send(looser, "{lost}", getRunningBet(looser).describe(isBetMoney(), isBetItems()), "{winner}", winner.getName());
 							if (looser.isOnline()) getLoseSound().play(looser.getPlayer());
 							break;
 						}

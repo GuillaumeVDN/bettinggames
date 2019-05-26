@@ -95,7 +95,7 @@ public class GameWheel extends DrawGame {
 	// methods
 	@Override
 	protected void takeBet(Player player) {
-		GUI gui = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_BETNAME.getLine(), Utils.getInventorySize(choices.size()), 53);
+		GUI gui = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_BETNAME.getLine(), Utils.getInventorySize(choices.size()), GUI.SLOTS_0_TO_53);
 		for (final Choice choice : choices.values()) {
 			gui.setRegularItem(new ClickeableItem(new ItemData("choice_" + choice.name, -1, choice.type, 1, "§6" + choice.name, null)) {
 				@Override
@@ -118,7 +118,7 @@ public class GameWheel extends DrawGame {
 			bet.add(b);
 		}
 		if (!bet.isEmpty()) {
-			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))));
+			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(isBetMoney(), isBetItems()), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))));
 		}
 	}
 
@@ -156,7 +156,7 @@ public class GameWheel extends DrawGame {
 		}
 		Collections.shuffle(chances);
 		// create GUI and open it
-		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, 26, false);
+		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 27, GUI.SLOTS_0_TO_26, false);
 		gameGUI.createPage();
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 4, 4, Mat.NETHER_STAR, 1, " ", null)));
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 22, 22, Mat.NETHER_STAR, 1, " ", null)));
@@ -180,7 +180,7 @@ public class GameWheel extends DrawGame {
 						if (!bet.isEmpty()) {
 							Bet newBet = bet.multiply(currentChoice.multiplicator);
 							newBet.give(player);
-							BGLocale.MSG_BETTINGGAMES_WHEELWON.send(player, "{won}", newBet.describe(), "{choice}", currentChoice.name);
+							BGLocale.MSG_BETTINGGAMES_WHEELWON.send(player, "{won}", newBet.describe(isBetMoney(), isBetItems()), "{choice}", currentChoice.name);
 							if (player.isOnline()) {
 								getWinSound().play(player.getPlayer());
 								BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
@@ -193,7 +193,7 @@ public class GameWheel extends DrawGame {
 							if (!choice.equals(currentChoice)) {
 								Bet bet = getRunningBet(player, choice.name);
 								if (!bet.isEmpty()) {
-									BGLocale.MSG_BETTINGGAMES_WHEELLOST.send(player, "{lost}", bet.describe(), "{choice}", choice.name);
+									BGLocale.MSG_BETTINGGAMES_WHEELLOST.send(player, "{lost}", bet.describe(isBetMoney(), isBetItems()), "{choice}", choice.name);
 									if (player.isOnline()) getLoseSound().play(player.getPlayer());
 								}
 							}

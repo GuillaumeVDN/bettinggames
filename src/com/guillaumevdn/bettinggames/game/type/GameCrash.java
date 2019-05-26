@@ -99,7 +99,7 @@ public class GameCrash extends DrawGame {
 		animationRemainingChangeTicks = 20;
 		animationRemainingTicks = lastAnimationTicks = animationTicks;
 		// create GUI and open it
-		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 45, 44, false) {
+		this.gameGUI = new GUI(BettingGames.inst(), getGuiName(), 45, GUI.SLOTS_0_TO_44, false) {
 			@Override
 			protected boolean onClose(List<Player> players, int pageIndex) {
 				return isRunning();
@@ -154,7 +154,7 @@ public class GameCrash extends DrawGame {
 							Bet bet = getRunningBet(player).multiply(stopped.get(player));
 							bet.give(player);
 							GCore.inst().getData().getStatistics().add("bettinggames_crash_won_" + getId(), player.getUniqueId(), 1);
-							BGLocale.MSG_BETTINGGAMES_CRASHWON.send(player, "{won}", bet.describe(), "{value}", Utils.round(currentValue));
+							BGLocale.MSG_BETTINGGAMES_CRASHWON.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue));
 							if (player.isOnline()) {
 								getWinSound().play(player.getPlayer());
 								BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
@@ -162,7 +162,7 @@ public class GameCrash extends DrawGame {
 						}
 						// lost
 						else {
-							BGLocale.MSG_BETTINGGAMES_CRASHLOST.send(player, "{value}", Utils.round(currentValue), "{lost}", getRunningBet(player).describe());
+							BGLocale.MSG_BETTINGGAMES_CRASHLOST.send(player, "{value}", Utils.round(currentValue), "{lost}", getRunningBet(player).describe(isBetMoney(), isBetItems()));
 							if (player.isOnline()) getLoseSound().play(player.getPlayer());
 						}
 					}

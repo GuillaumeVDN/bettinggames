@@ -47,7 +47,7 @@ public abstract class VersusGame extends Game implements Listener {
 	@Override
 	public void initializeMainGUI() {
 		// init main GUI
-		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, 44, false) {
+		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, GUI.SLOTS_0_TO_44, false) {
 			@Override
 			protected void onUnregister() {
 				if (animationTask != null) {
@@ -80,7 +80,7 @@ public abstract class VersusGame extends Game implements Listener {
 		// add new item
 		final Bet bet = getBet(betPlayer);
 		if (!bet.isEmpty()) {
-			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))) {
+			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(isBetMoney(), isBetItems()), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))) {
 				@Override
 				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					// challenge himself
@@ -88,15 +88,22 @@ public abstract class VersusGame extends Game implements Listener {
 						BGLocale.MSG_BETTINGGAMES_CANTCHALLENGESELF.send(player);
 						return true;
 					}
-					// don't have enough money
-					double balance = GCore.inst().getVaultIntegration().get(player);
-					BigDecimal value = bet.getValue();
-					if (new BigDecimal(balance).compareTo(value) < 0) {
-						GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bet.getValue()));
-						return true;
+					// has items ?
+					if (bet.hasItems(player)) {
+						bet.takeItems(player);
 					}
-					// take money
-					GCore.inst().getVaultIntegration().take(player, value);
+					// no items, money maybe ?
+					else {
+						// don't have enough money
+						double balance = GCore.inst().getVaultIntegration().get(player);
+						BigDecimal value = bet.getValue();
+						if (new BigDecimal(balance).compareTo(value) < 0) {
+							GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bet.getValue()));
+							return true;
+						}
+						// take money
+						GCore.inst().getVaultIntegration().take(player, value);
+					}
 					// refund previous game if had created one
 					Bet playerBet = getBet(player);
 					if (!playerBet.isEmpty()) {

@@ -245,14 +245,14 @@ public class BGLocale {
 	public static final Text MSG_BETTINGGAMES_WHEELWON = new Text(
 			"MSG_BETTINGGAMES_WHEELWON", file,
 			"en_US", "&6BettingGames|Wheel >> &7You &awon &7{won} by betting on &a{choice}&7, well played !",
-			"fr_FR", "&6BettingGames|Wheel >> &7Vous avez &cgagné &7{won} en misant sur &a{choice}&7, bien joué !",
+			"fr_FR", "&6BettingGames|Wheel >> &7Vous avez &agagné &7{won} en misant sur &a{choice}&7, bien joué !",
 			"it_IT", Utils.asList("&6BettingGames|Wheel >> &7Hai &avinto &7{won} scommettendo &a{choice}&7, bella giocata !")
 			);
 
 	public static final Text MSG_BETTINGGAMES_WHEELLOST = new Text(
 			"MSG_BETTINGGAMES_WHEELLOST", file,
 			"en_US", "&6BettingGames|Wheel >> &7You &clost &7{lost} by betting on &c{choice}&7... unlucky !",
-			"fr_FR", "&6BettingGames|Wheel >> &7Vous avez &cgagné &7{lost} en misant sur &c{choice}&7... malchanceux !",
+			"fr_FR", "&6BettingGames|Wheel >> &7Vous avez &cperdu &7{lost} en misant sur &c{choice}&7... malchanceux !",
 			"it_IT", Utils.asList("&6BettingGames|Wheel >> &7Hai &cperso &7{lost} scommettendo &c{choice}&7... sfortunato !")
 			);
 
@@ -300,6 +300,18 @@ public class BGLocale {
 			"en_US", "{money}$ and {items}$ worth of items",
 			"fr_FR", "{money}$ et {items}$ d'items",
 			"it_IT", Utils.asList("{money}$ e {items}$ oggetti")
+			);
+
+	public static final Text MISC_BETTINGGAMES_BETDESCRIPTIONMONEY = new Text(
+			"MISC_BETTINGGAMES_BETDESCRIPTIONMONEY", file,
+			"en_US", "{money}$"
+			);
+
+	public static final Text MISC_BETTINGGAMES_BETDESCRIPTIONITEMS = new Text(
+			"MISC_BETTINGGAMES_BETDESCRIPTIONITEMS", file,
+			"en_US", "{items}$ worth of items",
+			"fr_FR", "{items}$ d'items",
+			"it_IT", Utils.asList("{items}$ oggetti")
 			);
 
 	public static final Text MISC_BETTINGGAMES_RPSROCK = new Text(

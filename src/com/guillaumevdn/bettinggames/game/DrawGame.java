@@ -64,7 +64,7 @@ public abstract class DrawGame extends Game implements Listener {
 	@Override
 	public void initializeMainGUI() {
 		// init main GUI
-		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, 44, false) {
+		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, GUI.SLOTS_0_TO_44, false) {
 			@Override
 			protected void onUnregister() {
 				if (animationTask != null) {
@@ -120,7 +120,7 @@ public abstract class DrawGame extends Game implements Listener {
 							}
 						}
 						mainGUI.removePersistentItem(BettingGames.inst().getBetItemDraw().getSlot());
-						mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDrawing().getId(), BettingGames.inst().getBetItemDrawing().getSlot(), BettingGames.inst().getBetItemDrawing().getItemStack("{players}", getRunningPlayers().size(), "{bet}", bet.describe()))));
+						mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDrawing().getId(), BettingGames.inst().getBetItemDrawing().getSlot(), BettingGames.inst().getBetItemDrawing().getItemStack("{players}", getRunningPlayers().size(), "{bet}", bet.describe(isBetMoney(), isBetItems())))));
 						drawingItem = true;
 						return;
 					}
@@ -138,7 +138,7 @@ public abstract class DrawGame extends Game implements Listener {
 					}
 				}
 				mainGUI.removePersistentItem(drawingItem ? BettingGames.inst().getBetItemDrawing().getSlot() : BettingGames.inst().getBetItemDraw().getSlot());
-				mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDraw().getId(), BettingGames.inst().getBetItemDraw().getSlot(), BettingGames.inst().getBetItemDraw().getItemStack("{players}", getPlayers().size(), "{min_players}", DrawGame.this.minPlayersToDraw, "{time}", Utils.formatDurationSeconds(remainingDrawTime), "{bet}", bet.describe()))));
+				mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDraw().getId(), BettingGames.inst().getBetItemDraw().getSlot(), BettingGames.inst().getBetItemDraw().getItemStack("{players}", getPlayers().size(), "{min_players}", DrawGame.this.minPlayersToDraw, "{time}", Utils.formatDurationSeconds(remainingDrawTime), "{bet}", bet.describe(isBetMoney(), isBetItems())))));
 				if (drawingItem) drawingItem = false;
 			}
 		}.runTaskTimer(BettingGames.inst(), 20L, 20L);
@@ -155,7 +155,7 @@ public abstract class DrawGame extends Game implements Listener {
 		// add new item
 		Bet bet = getBet(betPlayer);
 		if (!bet.isEmpty()) {
-			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))));
+			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(isBetMoney(), isBetItems()), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))));
 		}
 	}
 
