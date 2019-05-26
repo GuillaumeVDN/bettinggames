@@ -31,7 +31,7 @@ public class RankingGUI extends GUI {
 	private int whoPageIndex = -1;
 
 	public RankingGUI(final Player who, final List<GameType> gameTypes, int limit, String nameReplacer) {
-		super(BettingGames.inst(), Utils.capitalizeFirstLetter(BGLocale.GUI_BETTINGGAMES_RANKINGNAME.getLine("{name}", nameReplacer)), 54, 53);
+		super(BettingGames.inst(), Utils.capitalizeFirstLetter(BGLocale.GUI_BETTINGGAMES_RANKINGNAME.getLine("{name}", nameReplacer)), 54, GUI.SLOTS_0_TO_53);
 
 		// animation task, and initialize it once
 		(this.animationTask = new MainAnimationTask(this, BettingGames.inst().getBackItem() == null ? Utils.asList(BettingGames.inst().getRankingSelfPageItem().getSlot())

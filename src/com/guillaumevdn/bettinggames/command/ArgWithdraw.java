@@ -30,7 +30,7 @@ public class ArgWithdraw extends CommandArgument {
 	@Override
 	public void perform(CommandCall call) {
 		// create GUI
-		GUI gui = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_WITHDRAWALNAME.getLine(), 54, 53) {
+		GUI gui = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_WITHDRAWALNAME.getLine(), 54, GUI.SLOTS_0_TO_53) {
 			@Override
 			protected boolean onClose(List<Player> players, int pageIndex) {
 				for (Player pl : players) {

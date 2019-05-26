@@ -26,7 +26,7 @@ public class BettingUtils {
 	public static void changeBorders(GUI gui, List<Integer> forbiddenSlots) {
 		Mat mat = Utils.random(BettingGames.inst().getBorderTypes());
 		if (mat != null) {
-			for (int slot = 0; slot < gui.getSize() && slot <= gui.getMaxRegularItemSlot(); slot++) {
+			for (int slot = 0; slot < gui.getSize(); slot++) {
 				if (!forbiddenSlots.contains(slot)) {
 					gui.removePersistentItem(slot);
 					gui.setPersistentItem(new ClickeableItem(new ItemData("border_" + slot, slot, mat, 1, " ", null)));
@@ -40,7 +40,7 @@ public class BettingUtils {
 	}
 
 	public static void changeBorders(GUI gui, ItemData item, List<Integer> forbiddenSlots) {
-		for (int slot = 0; slot < gui.getSize() && slot <= gui.getMaxRegularItemSlot(); slot++) {
+		for (int slot = 0; slot < gui.getSize(); slot++) {
 			if (!forbiddenSlots.contains(slot)) {
 				gui.removePersistentItem(slot);
 				gui.setPersistentItem(new ClickeableItem(new ItemData("border_" + slot, slot, item.getItemStack())));
@@ -57,7 +57,7 @@ public class BettingUtils {
 		// get bet
 		final Bet bet = game.getBet(player, betId);
 		// create GUI
-		final GUI betGUI = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_BETNAME.getLine(), 9, 8, false) {
+		final GUI betGUI = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_BETNAME.getLine(), 9, GUI.SLOTS_0_TO_8, false) {
 			private GUI thisBetGUI = this;
 			@Override
 			protected boolean onBottomInventoryClick(Player player, ItemStack item, int slot) {

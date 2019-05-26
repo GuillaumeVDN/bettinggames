@@ -90,7 +90,7 @@ public class GameUpgrade extends Game implements Listener {
 	@Override
 	public void initializeMainGUI() {
 		// init main GUI
-		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, 44, false) {
+		this.mainGUI = new GUI(BettingGames.inst(), mainGUIName, 54, GUI.SLOTS_0_TO_44, false) {
 			@Override
 			protected void onUnregister() {
 				if (animationTask != null) {
@@ -210,7 +210,7 @@ public class GameUpgrade extends Game implements Listener {
 			// stat
 			GCore.inst().getData().getStatistics().add("bettinggames_upgrade_started_" + game.getId(), player.getUniqueId(), 1);
 			// init GUI
-			this.gui = new GUI(BettingGames.inst(), game.getGuiName(), Utils.getInventorySize(upgradeItem.results.size()), 53) {
+			this.gui = new GUI(BettingGames.inst(), game.getGuiName(), Utils.getInventorySize(upgradeItem.results.size()), GUI.SLOTS_0_TO_53) {
 				@Override
 				protected boolean onClose(List<Player> players, int pageIndex) {
 					if (running) {

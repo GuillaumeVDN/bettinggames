@@ -30,7 +30,7 @@ public class BgGUI extends GUI {
 	}
 
 	public BgGUI(final BgGUISettings settings) {
-		super(BettingGames.inst(), settings.getName(), settings.getSize(), 53, true, ClickTolerance.ONLY_TOP, BettingGames.inst().getGuiManager().ITEM_PAGE_PREVIOUS, null/*TODO : add item page previous empty*/, BettingGames.inst().getGuiManager().ITEM_PAGE_NEXT, null);
+		super(BettingGames.inst(), settings.getName(), settings.getSize(), GUI.SLOTS_0_TO_53, true, ClickTolerance.ONLY_TOP, BettingGames.inst().getGuiManager().ITEM_PAGE_PREVIOUS, null/*TODO : add item page previous empty*/, BettingGames.inst().getGuiManager().ITEM_PAGE_NEXT, null);
 		this.settings = settings;
 
 		// add content

@@ -126,7 +126,7 @@ public class GameCoinFlip extends VersusGame {
 			GCore.inst().getData().getStatistics().add("bettinggames_coinflip_started_" + game.getId(), getPlayer1().getUniqueId(), 1);
 			GCore.inst().getData().getStatistics().add("bettinggames_coinflip_started_" + game.getId(), getPlayer2().getUniqueId(), 1);
 			// create GUI and open it
-			this.gameGUI = new GUI(BettingGames.inst(), game.getGuiName(), 45, 44, false);
+			this.gameGUI = new GUI(BettingGames.inst(), game.getGuiName(), 45, GUI.SLOTS_0_TO_44, false);
 			gameGUI.createPage();
 			gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_21", 21, Mat.NETHER_STAR, 1, " ", null)));
 			gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_23", 23, Mat.NETHER_STAR, 1, " ", null)));
