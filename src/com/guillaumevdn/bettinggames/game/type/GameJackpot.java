@@ -76,7 +76,10 @@ public class GameJackpot extends DrawGame {
 		BigDecimal minValue = BigDecimal.ONE;
 		for (OfflinePlayer player : getRunningPlayers().keySet()) {
 			Bet bet = getRunningBet(player);
-			if (bet.getMoney().compareTo(minValue) < 0) minValue = bet.getValue();
+			if (bet.getValue().compareTo(minValue) < 0) minValue = bet.getValue();
+		}
+		if (minValue.equals(BigDecimal.ZERO)) {
+			minValue = BigDecimal.ONE;
 		}
 		for (OfflinePlayer player : getRunningPlayers().keySet()) {
 			Bet bet = getRunningBet(player);

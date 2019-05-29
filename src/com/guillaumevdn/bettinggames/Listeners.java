@@ -20,6 +20,7 @@ import com.guillaumevdn.bettinggames.game.type.GameBargamble.BargambleChance;
 import com.guillaumevdn.bettinggames.game.type.GameBargamble.BargambleItem;
 import com.guillaumevdn.bettinggames.game.type.GameWheel;
 import com.guillaumevdn.bettinggames.game.type.GameWheel.Choice;
+import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
@@ -118,7 +119,16 @@ public class Listeners implements Listener {
 	public void event(PlayerQuitEvent event) {
 		Player player = event.getPlayer();
 		for (Game game : BettingGames.inst().getGameManager().getGames().values()) {
+			// cancel participation if any
 			game.cancel(player);
+			// refund bet
+			Bet bet = game.getBet(player);
+			if (bet != null && !bet.isEmpty()) {
+				bet.give(player);
+				bet.setMoney(BigDecimal.ZERO);
+				bet.getItems().clear();
+				game.updateMainGUIPlayerItem(player);
+			}
 		}
 		BettingGames.inst().getLastGUIs().remove(player);
 	}
