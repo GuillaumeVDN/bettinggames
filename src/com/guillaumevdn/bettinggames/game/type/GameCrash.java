@@ -16,7 +16,6 @@ import com.guillaumevdn.bettinggames.game.DrawGame;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
@@ -114,7 +113,7 @@ public class GameCrash extends DrawGame {
 				if (isRunning()) {
 					if (stopped.containsKey(player)) {
 						BGLocale.MSG_BETTINGGAMES_CRASHALREADYSTOPPED.send(player, "{value}", Utils.round(stopped.get(player)));
-					/*} else if (currentValue < 1.0D) {
+						/*} else if (currentValue < 1.0D) {
 						BGLocale.MSG_BETTINGGAMES_CRASHCANTSTOPYET.send(player);*/
 					} else {
 						stopped.put(player, currentValue);
@@ -149,15 +148,26 @@ public class GameCrash extends DrawGame {
 				if (currentValue >= crashValue) {
 					// players
 					for (OfflinePlayer player : getRunningPlayers().keySet()) {
-						// win
+						// stopped
 						if (stopped.containsKey(player)) {
 							Bet bet = getRunningBet(player).multiply(stopped.get(player));
 							bet.give(player);
-							GCore.inst().getData().getStatistics().add("bettinggames_crash_won_" + getId(), player.getUniqueId(), 1);
-							BGLocale.MSG_BETTINGGAMES_CRASHWON.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue));
-							if (player.isOnline()) {
-								getWinSound().play(player.getPlayer());
-								BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
+							// win
+							if (stopped.get(player) >= 1d) {
+								GCore.inst().getData().getStatistics().add("bettinggames_crash_won_" + getId(), player.getUniqueId(), 1);
+								BGLocale.MSG_BETTINGGAMES_CRASHSTOPPEDWON.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue), "{stopped}", Utils.round(stopped.get(player)));
+								if (player.isOnline()) {
+									getWinSound().play(player.getPlayer());
+									BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
+								}
+							}
+							// lost
+							else {
+								BGLocale.MSG_BETTINGGAMES_CRASHSTOPPEDLOST.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue), "{stopped}", Utils.round(stopped.get(player)));
+								if (player.isOnline()) {
+									getLoseSound().play(player.getPlayer());
+									BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
+								}
 							}
 						}
 						// lost

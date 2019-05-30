@@ -143,10 +143,16 @@ public class BGLocale {
 			"it_IT", Utils.asList("&6BettingGames|CoinFlip >> &7Hai &cperso {lost} &7rigioca con &c{player}&7. Meh, sarai fortunato la prossima volta !")
 			);
 
-	public static final Text MSG_BETTINGGAMES_CRASHWON = new Text(
+	public static final Text MSG_BETTINGGAMES_CRASHSTOPPEDLOST = new Text(
+			"MSG_BETTINGGAMES_CRASHSTOPPEDLOST", file,
+			"en_US", "&6BettingGames|Crash >> &7Value crashed at &c{value} &7and you stopped at &c{stopped}&7, so you got &c{won} &7back from your bet. Meh.",
+			"fr_FR", "&6BettingGames|Crash >> &7La valeur a crash à &c{value} &7et vous vous êtes arrêté à &c{stopped}&7, donc vous récupérez &c{won} &7de votre pari. Meh."
+			);
+
+	public static final Text MSG_BETTINGGAMES_CRASHSTOPPEDWON = new Text(
 			"MSG_BETTINGGAMES_CRASHWON", file,
-			"en_US", "&6BettingGames|Crash >> &7Value crashed at &a{value} &7and you stopped, so you won &a{won}&7. Well played !",
-			"fr_FR", "&6BettingGames|Crash >> &7La valeur a crash à &a{value} &7et vous vous êtes arrêtés, donc vous gagnez &a{won}&7. Félicitations !",
+			"en_US", "&6BettingGames|Crash >> &7Value crashed at &a{value} &7and you stopped at &a{stopped}&7, so you won &a{won}&7. Well played !",
+			"fr_FR", "&6BettingGames|Crash >> &7La valeur a crash à &a{value} &7et vous vous êtes arrêtés à &a{stopped}&7, donc vous gagnez &a{won}&7. Félicitations !",
 			"it_IT", Utils.asList("&6BettingGames|Crash >> &7Valore schiantato a &a{value} &7e ti sei fermato, percui hai vinto &a{won}&7. Ben fatto !")
 			);
 

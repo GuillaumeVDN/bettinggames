@@ -9,7 +9,6 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.bettinggames.BettingGames;
-
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.util.Utils;
@@ -67,7 +66,7 @@ public class BetItemsManager {
 
 		// load materials
 		for (String rawMat : config.getKeysForSection("materials", false)) {
-			materials.put(Mat.valueOf(rawMat), new BigDecimal(config.getString("materials." + rawMat, "0")));
+			materials.put(Mat.from(rawMat, 0), new BigDecimal(config.getString("materials." + rawMat, "0")));
 		}
 
 		// log
