@@ -24,6 +24,7 @@ import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
+import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class Listeners implements Listener {
@@ -101,11 +102,10 @@ public class Listeners implements Listener {
 				// get random chance and percentage
 				BargambleChance chance = Utils.random(chances);
 				double backPercentage = Utils.randomDouble(chance.getMinPercentage(), chance.getMaxPercentage());
-				// apply to player
-				ItemStack newItem = item.clone();
-				newItem.setAmount(item.getAmount() - 1);
-				player.setItemInHand(newItem.getAmount() > 0 ? newItem : null);
+				// take the item from the player
+				new ItemData(item).remove(player.getInventory(), 1);
 				player.updateInventory();
+				// apply to player
 				double newAmount = bargambleItem.getMoneyCost() / 100D * backPercentage;
 				if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().add(player, newAmount);
 				GCore.inst().getData().getStatistics().add("bettinggames_bargamble_started_" + split[0], player.getUniqueId(), 1);
