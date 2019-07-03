@@ -138,13 +138,23 @@ public class BettingUtils {
 						public void onChat(Player player, String value) {
 							// open the GUI again
 							betGUI.open(player);
-							// bet
+							// parse amount
+							BigDecimal amount = null;
 							try {
-								betMoney(player, bet, game, new BigDecimal(value), betGUI, slot);
+								amount = new BigDecimal(value);
 							} catch (NumberFormatException ignored) {// invalid number
+							}
+							try {
+								amount = new BigDecimal(Double.parseDouble(value));
+							} catch (NumberFormatException ignored) {// invalid number
+							}
+							// invalid
+							if (amount == null) {
 								GLocale.MSG_GENERIC_INVALIDDOUBLE.send(player, "{plugin}", BettingGames.inst().getName(), "{error}", value);
 								return;
 							}
+							// bet
+							betMoney(player, bet, game, amount, betGUI, slot);
 						}
 					});
 					player.closeInventory();
