@@ -1,6 +1,7 @@
 package com.guillaumevdn.bettinggames.util;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import org.bukkit.OfflinePlayer;
@@ -139,16 +140,7 @@ public class BettingUtils {
 							// open the GUI again
 							betGUI.open(player);
 							// parse amount
-							BigDecimal amount = null;
-							try {
-								amount = new BigDecimal(value);
-							} catch (NumberFormatException ignored) {// invalid number
-							}
-							try {
-								amount = new BigDecimal(Double.parseDouble(value));
-							} catch (NumberFormatException ignored) {// invalid number
-							}
-							// invalid
+							BigDecimal amount = parseAmount(value, 0);
 							if (amount == null) {
 								GLocale.MSG_GENERIC_INVALIDDOUBLE.send(player, "{plugin}", BettingGames.inst().getName(), "{error}", value);
 								return;
@@ -163,6 +155,37 @@ public class BettingUtils {
 				return true;
 			}
 		});
+	}
+
+	private static BigDecimal parseAmount(String value, int method) {
+		// trim/lower case of value
+		value = value.trim().toLowerCase();
+		// directly big decimal
+		try {
+			return new BigDecimal(value);
+		} catch (NumberFormatException ignored) {
+		}
+		// double then big decimal
+		try {
+			return new BigDecimal(Double.parseDouble(value));
+		} catch (NumberFormatException ignored) {
+		}
+		// force utf-8
+		if (method < 1) {
+			return parseAmount(new String(value.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8), 1);
+		}
+		// get only number chars
+		if (method < 2) {
+			StringBuilder builder = new StringBuilder();
+			for (char c : value.toCharArray()) {
+				if ((c >= '0' && c <= '9') || c == '.') {
+					builder.append(c);
+				}
+			}
+			return parseAmount(builder.toString(), 2);
+		}
+		// how the fook
+		return null;
 	}
 
 	public static void betMoney(Player player, Bet bet, Game game, BigDecimal money, GUI betGUI, int betGUISlot) {
