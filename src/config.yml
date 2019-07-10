@@ -16,6 +16,7 @@ data:
 #    name: mydatabase
 #    user: username
 #    pass: pwd
+#    args: '&useSSL=false' # This line is optional, you can add custom arguments if you want it
 
 #----------------------------------------------------------------------------------------------------
 # Settings

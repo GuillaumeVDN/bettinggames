@@ -153,7 +153,7 @@ public class GameBargamble extends Game implements Listener {
 					@Override
 					public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 						// no money
-						double balance = GCore.inst().getVaultIntegration().get(player);
+						double balance = GCore.inst().getEconomyHandler().get(player);
 						if (balance < bargambleItem.moneyCost) {
 							GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bargambleItem.moneyCost));
 							return true;
@@ -164,7 +164,7 @@ public class GameBargamble extends Game implements Listener {
 							return true;
 						}
 						// buy
-						if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().take(player, bargambleItem.moneyCost);
+						GCore.inst().getEconomyHandler().take(player, bargambleItem.moneyCost);
 						player.getInventory().addItem(item);
 						player.updateInventory();
 						BGLocale.MSG_BETTINGGAMES_BARGAMBLEBUY.send(player, "{name}", bargambleItem.itemName);
