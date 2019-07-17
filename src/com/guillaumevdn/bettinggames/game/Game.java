@@ -24,7 +24,7 @@ public abstract class Game {
 	protected String guiName = "gui";
 	protected GUI mainGUI;
 	protected String mainGUIName = "gui";
-	protected Sound animationSound = null, winSound = Sound.LEVEL_UP, loseSound = Sound.ANVIL_BREAK;
+	protected Sound animationSound = null, winSound = Sound.ENTITY_PLAYER_LEVELUP, loseSound = Sound.BLOCK_ANVIL_BREAK;
 	protected BigDecimal betLimit, betMinMoney;
 	protected List<String> customCommands = new ArrayList<String>();
 	protected Perm permission = null;
