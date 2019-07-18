@@ -94,13 +94,13 @@ public abstract class VersusGame extends Game implements Listener {
 						moneyToTake = bet.getValue();
 					}
 					// don't have enough money
-					double balance = GCore.inst().getVaultIntegration().get(player);
+					double balance = GCore.inst().getEconomyHandler().get(player);
 					if (new BigDecimal(balance).compareTo(moneyToTake) < 0) {
 						GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bet.getValue()));
 						return true;
 					}
 					// take money
-					GCore.inst().getVaultIntegration().take(player, moneyToTake);
+					GCore.inst().getEconomyHandler().take(player, moneyToTake);
 					// take items
 					bet.takeItems(player);
 					// refund previous game if had created one

@@ -203,13 +203,13 @@ public class BettingUtils {
 			return;
 		}
 		// don't have enough money
-		double balance = GCore.inst().getVaultIntegration().get(player);
+		double balance = GCore.inst().getEconomyHandler().get(player);
 		if (new BigDecimal(balance).compareTo(money) < 0) {
 			GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{money}", Utils.round(money), "{balance}", Utils.round(balance));
 			return;
 		}
 		// add bet
-		GCore.inst().getVaultIntegration().take(player, money);
+		GCore.inst().getEconomyHandler().take(player, money);
 		bet.setMoney(bet.getMoney().add(money));
 		game.updateMainGUIPlayerItem(player);
 		if (betGUI != null) setMoneyBetItem(player, game, bet, betGUI, betGUISlot);

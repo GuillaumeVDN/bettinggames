@@ -229,7 +229,7 @@ public class GameUpgrade extends Game implements Listener {
 					@Override
 					public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 						// no money
-						double balance = GCore.inst().getVaultIntegration().get(player);
+						double balance = GCore.inst().getEconomyHandler().get(player);
 						if (balance < result.getMoneyCost()) {
 							GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(result.getMoneyCost()));
 							return true;
@@ -245,7 +245,7 @@ public class GameUpgrade extends Game implements Listener {
 							return true;
 						}
 						// buy
-						if (GCore.inst().getVaultIntegration() != null) GCore.inst().getVaultIntegration().take(player, result.getMoneyCost());
+						GCore.inst().getEconomyHandler().take(player, result.getMoneyCost());
 						// take item
 						upgradeItem.item.remove(player.getInventory());
 						player.updateInventory();

@@ -10,9 +10,9 @@ games:
     type: CRASH
     main_gui_name: 'Crash'
     gui_name: 'Crash - Running'
-    animation_sound: CLICK
-    win_sound: LEVEL_UP
-    lose_sound: ITEM_BREAK
+    animation_sound: BLOCK_WOODEN_BUTTON_CLICK_ON
+    win_sound: ENTITY_PLAYER_LEVELUP
+    lose_sound: ENTITY_ITEM_BREAK
     bet_limit: 10000.0
     bet_min_money: 10.0
     open_commands:
@@ -46,9 +46,9 @@ games:
     type: JACKPOT
     main_gui_name: 'Jackpot'
     gui_name: 'Jackpot - Running'
-    animation_sound: CLICK
-    win_sound: LEVEL_UP
-    lose_sound: ITEM_BREAK
+    animation_sound: BLOCK_WOODEN_BUTTON_CLICK_ON
+    win_sound: ENTITY_PLAYER_LEVELUP
+    lose_sound: ENTITY_ITEM_BREAK
     bet_limit: 10000.0
     bet_min_money: 10.0
     open_commands:
@@ -73,9 +73,9 @@ games:
     type: WHEEL
     main_gui_name: 'Wheel'
     gui_name: 'Wheel - Running'
-    animation_sound: CLICK
-    win_sound: LEVEL_UP
-    lose_sound: ITEM_BREAK
+    animation_sound: BLOCK_WOODEN_BUTTON_CLICK_ON
+    win_sound: ENTITY_PLAYER_LEVELUP
+    lose_sound: ENTITY_ITEM_BREAK
     bet_limit: 10000.0
     bet_min_money: 10.0
     open_commands:
@@ -119,9 +119,9 @@ games:
     type: COIN_FLIP
     main_gui_name: 'Coin flip'
     gui_name: 'Coin flip - Running'
-    animation_sound: CLICK
-    win_sound: LEVEL_UP
-    lose_sound: ITEM_BREAK
+    animation_sound: BLOCK_WOODEN_BUTTON_CLICK_ON
+    win_sound: ENTITY_PLAYER_LEVELUP
+    lose_sound: ENTITY_ITEM_BREAK
     bet_limit: 10000.0
     bet_min_money: 10.0
     open_commands:
@@ -163,8 +163,8 @@ games:
     main_gui_name: 'Rock/Paper/scissors'
     gui_name: 'Rock/Paper/scissors - Running'
     animation_sound: null
-    win_sound: LEVEL_UP
-    lose_sound: ITEM_BREAK
+    win_sound: ENTITY_PLAYER_LEVELUP
+    lose_sound: ENTITY_ITEM_BREAK
     bet_limit: 10000.0
     bet_min_money: 10.0
     open_commands:
@@ -192,8 +192,8 @@ games:
     main_gui_name: 'Bargamble'
     gui_name: ''
     animation_sound: null
-    win_sound: LEVEL_UP
-    lose_sound: ITEM_BREAK
+    win_sound: ENTITY_PLAYER_LEVELUP
+    lose_sound: ENTITY_ITEM_BREAK
     bet_limit: 10000.0
     bet_min_money: 10.0
     open_commands:
@@ -241,8 +241,8 @@ games:
     main_gui_name: 'Upgrade'
     gui_name: ''
     animation_sound: null
-    win_sound: LEVEL_UP
-    lose_sound: ITEM_BREAK
+    win_sound: ENTITY_PLAYER_LEVELUP
+    lose_sound: ENTITY_ITEM_BREAK
     bet_limit: 1
     open_commands:
       - '/upgrade'

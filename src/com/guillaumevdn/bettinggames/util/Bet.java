@@ -98,9 +98,7 @@ public class Bet {
 	}
 
 	public void giveMoney(OfflinePlayer player) {
-		if (GCore.inst().getVaultIntegration() != null) {
-			GCore.inst().getVaultIntegration().add(player, money);
-		}
+		GCore.inst().getEconomyHandler().give(player, money);
 	}
 
 	public void giveItems(OfflinePlayer player, boolean onDisable) {
