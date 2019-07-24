@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
@@ -284,9 +284,9 @@ public class BettingGames extends GPlugin implements Listener {
 		// cancel games, refund bets and stop tasks
 		for (Game game : gameManager.getGames().values()) {
 			game.cancelAll(true);
-			for (OfflinePlayer bettor : game.getPlayers().keySet()) {
+			for (UUID bettor : game.getPlayers().keySet()) {
 				for (Bet bet : game.getBets(bettor).values()) {
-					bet.give(bettor);
+					bet.give(Utils.getOfflinePlayer(bettor));
 				}
 			}
 			game.getPlayers().clear();

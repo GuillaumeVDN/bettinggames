@@ -160,8 +160,9 @@ public class GameWheel extends DrawGame {
 		gameGUI.createPage();
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 4, 4, Mat.NETHER_STAR, 1, " ", null)));
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 22, 22, Mat.NETHER_STAR, 1, " ", null)));
-		for (OfflinePlayer player : getRunningPlayers().keySet()) {
-			if (player.isOnline()) gameGUI.open(player.getPlayer());
+		for (UUID player : getRunningPlayers().keySet()) {
+			Player onlinePlayer = Utils.getPlayer(player);
+			if (onlinePlayer != null) gameGUI.open(onlinePlayer);
 		}
 		// start task
 		this.runningTask = new BukkitRunnable() {
@@ -175,26 +176,28 @@ public class GameWheel extends DrawGame {
 				// stop
 				if (remainingTicks == 0) {
 					// winners
-					for (OfflinePlayer player : getRunningPlayers().keySet()) {
+					for (UUID player : getRunningPlayers().keySet()) {
 						Bet bet = getRunningBet(player, currentChoice.name);
 						if (!bet.isEmpty()) {
+							OfflinePlayer offlinePlayer = Utils.getOfflinePlayer(player);
 							Bet newBet = bet.multiply(currentChoice.multiplicator);
-							newBet.give(player);
+							newBet.give(offlinePlayer);
 							BGLocale.MSG_BETTINGGAMES_WHEELWON.send(player, "{won}", newBet.describe(isBetMoney(), isBetItems()), "{choice}", currentChoice.name);
-							if (player.isOnline()) {
-								getWinSound().play(player.getPlayer());
+							if (offlinePlayer.isOnline()) {
+								getWinSound().play(offlinePlayer.getPlayer());
 								BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
 							}
 						}
 					}
 					// loosers
-					for (OfflinePlayer player : getRunningPlayers().keySet()) {
+					for (UUID player : getRunningPlayers().keySet()) {
 						for (Choice choice : choices.values()) {
 							if (!choice.equals(currentChoice)) {
 								Bet bet = getRunningBet(player, choice.name);
 								if (!bet.isEmpty()) {
 									BGLocale.MSG_BETTINGGAMES_WHEELLOST.send(player, "{lost}", bet.describe(isBetMoney(), isBetItems()), "{choice}", choice.name);
-									if (player.isOnline()) getLoseSound().play(player.getPlayer());
+									OfflinePlayer offlinePlayer = Utils.getOfflinePlayer(player);
+									if (offlinePlayer.isOnline()) getLoseSound().play(offlinePlayer.getPlayer());
 								}
 							}
 						}
@@ -233,7 +236,7 @@ public class GameWheel extends DrawGame {
 					}
 					// sound
 					if (getAnimationSound() != null) {
-						getAnimationSound().play(Utils.getOnlinePlayersOf(getRunningPlayers().keySet()), 0.5F, 1F);
+						getAnimationSound().play(Utils.getOnlinePlayersOfUUID(getRunningPlayers().keySet()), 0.5F, 1F);
 					}
 					// change borders
 					if (currentChoice == null) {

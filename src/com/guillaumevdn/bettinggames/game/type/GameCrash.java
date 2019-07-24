@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -75,7 +76,7 @@ public class GameCrash extends DrawGame {
 	private GUI gameGUI;
 	private double currentValue, crashValue;
 	private int animationRemainingTicks, lastAnimationTicks, animationRemainingChangeTicks;
-	private Map<OfflinePlayer, Double> stopped = new HashMap<OfflinePlayer, Double>();
+	private Map<UUID, Double> stopped = new HashMap<UUID, Double>();
 
 	@Override
 	public void start() {
@@ -111,21 +112,22 @@ public class GameCrash extends DrawGame {
 			@Override
 			public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 				if (isRunning()) {
-					if (stopped.containsKey(player)) {
-						BGLocale.MSG_BETTINGGAMES_CRASHALREADYSTOPPED.send(player, "{value}", Utils.round(stopped.get(player)));
+					if (stopped.containsKey(player.getUniqueId())) {
+						BGLocale.MSG_BETTINGGAMES_CRASHALREADYSTOPPED.send(player, "{value}", Utils.round(stopped.get(player.getUniqueId())));
 						/*} else if (currentValue < 1.0D) {
 						BGLocale.MSG_BETTINGGAMES_CRASHCANTSTOPYET.send(player);*/
 					} else {
-						stopped.put(player, currentValue);
-						BGLocale.MSG_BETTINGGAMES_CRASHSTOPPED.send(player, "{value}", Utils.round(stopped.get(player)));
+						stopped.put(player.getUniqueId(), currentValue);
+						BGLocale.MSG_BETTINGGAMES_CRASHSTOPPED.send(player, "{value}", Utils.round(stopped.get(player.getUniqueId())));
 					}
 				}
 				return true;
 			}
 		});
-		for (OfflinePlayer player : getRunningPlayers().keySet()) {
-			if (player.isOnline()) gameGUI.open(player.getPlayer());
-			GCore.inst().getData().getStatistics().add("bettinggames_crash_started_" + getId(), player.getUniqueId(), 1);
+		for (UUID player : getRunningPlayers().keySet()) {
+			Player onlinePlayer = Utils.getPlayer(player);
+			if (onlinePlayer != null) gameGUI.open(onlinePlayer);
+			GCore.inst().getData().getStatistics().add("bettinggames_crash_started_" + getId(), player, 1);
 		}
 		// start task
 		this.runningTask = new BukkitRunnable() {
@@ -147,15 +149,16 @@ public class GameCrash extends DrawGame {
 				// crash
 				if (currentValue >= crashValue) {
 					// players
-					for (OfflinePlayer player : getRunningPlayers().keySet()) {
+					for (UUID uuid : getRunningPlayers().keySet()) {
+						OfflinePlayer player = Utils.getOfflinePlayer(uuid);
 						// stopped
-						if (stopped.containsKey(player)) {
-							Bet bet = getRunningBet(player).multiply(stopped.get(player));
+						if (stopped.containsKey(uuid)) {
+							Bet bet = getRunningBet(player).multiply(stopped.get(uuid));
 							bet.give(player);
 							// win
-							if (stopped.get(player) >= 1d) {
-								GCore.inst().getData().getStatistics().add("bettinggames_crash_won_" + getId(), player.getUniqueId(), 1);
-								BGLocale.MSG_BETTINGGAMES_CRASHSTOPPEDWON.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue), "{stopped}", Utils.round(stopped.get(player)));
+							if (stopped.get(uuid) >= 1d) {
+								GCore.inst().getData().getStatistics().add("bettinggames_crash_won_" + getId(), uuid, 1);
+								BGLocale.MSG_BETTINGGAMES_CRASHSTOPPEDWON.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue), "{stopped}", Utils.round(stopped.get(uuid)));
 								if (player.isOnline()) {
 									getWinSound().play(player.getPlayer());
 									BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
@@ -163,7 +166,7 @@ public class GameCrash extends DrawGame {
 							}
 							// lost
 							else {
-								BGLocale.MSG_BETTINGGAMES_CRASHSTOPPEDLOST.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue), "{stopped}", Utils.round(stopped.get(player)));
+								BGLocale.MSG_BETTINGGAMES_CRASHSTOPPEDLOST.send(player, "{won}", bet.describe(isBetMoney(), isBetItems()), "{value}", Utils.round(currentValue), "{stopped}", Utils.round(stopped.get(uuid)));
 								if (player.isOnline()) {
 									getLoseSound().play(player.getPlayer());
 									BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
@@ -185,7 +188,7 @@ public class GameCrash extends DrawGame {
 				if (animationRemainingTicks <= 0) {
 					// sound
 					if (getAnimationSound() != null) {
-						getAnimationSound().play(Utils.getOnlinePlayersOf(getRunningPlayers().keySet()), 0.5F, 1F);
+						getAnimationSound().play(Utils.getOnlinePlayersOfUUID(getRunningPlayers().keySet()), 0.5F, 1F);
 					}
 					// change borders
 					BettingUtils.changeBorders(gameGUI, Utils.asList(21, 22, 23, 31));
