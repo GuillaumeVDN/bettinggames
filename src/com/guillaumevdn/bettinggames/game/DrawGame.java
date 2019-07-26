@@ -3,6 +3,7 @@ package com.guillaumevdn.bettinggames.game;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -30,7 +31,7 @@ public abstract class DrawGame extends Game implements Listener {
 	private int minPlayersToDraw = 2, remainingDrawTime = 30, drawDelay = 30;
 	protected List<String> mainGUIPlayerItemLore = null;
 	protected BukkitTask runningTask = null;
-	private Map<OfflinePlayer, Map<String, Bet>> runningPlayers = new HashMap<OfflinePlayer, Map<String, Bet>>();
+	private Map<UUID, Map<String, Bet>> runningPlayers = new HashMap<UUID, Map<String, Bet>>();
 
 	public DrawGame(GameType type, String id) {
 		super(type, id);
@@ -94,33 +95,34 @@ public abstract class DrawGame extends Game implements Listener {
 			public void run() {
 				// running
 				if (isRunning()) return;
-				// draw
-				if (remainingDrawTime == 0) {
-					int ok = 0;
-					for (OfflinePlayer pl : getPlayers().keySet()) {
-						Map<String, Bet> bets = getBets(pl);
-						if (!bets.isEmpty()) {
-							for (Bet bet : bets.values())  {
-								if (!bet.isEmpty()) {
-									ok++;
-									break;
-								}
+				// get ok players
+				int ok = 0;
+				for (UUID pl : getPlayers().keySet()) {
+					Map<String, Bet> bets = getBets(pl);
+					if (!bets.isEmpty()) {
+						for (Bet bet : bets.values())  {
+							if (!bet.isEmpty()) {
+								ok++;
+								break;
 							}
 						}
 					}
+				}
+				// draw
+				if (remainingDrawTime == 0) {
 					if (ok >= DrawGame.this.minPlayersToDraw) {
 						// start
 						remainingDrawTime = drawDelay;
 						start();
 						// update gui
 						Bet bet = new Bet();
-						for (OfflinePlayer player : getRunningPlayers().keySet()) {
+						for (UUID player : getRunningPlayers().keySet()) {
 							for (Bet playerBet : getRunningBets(player).values()) {
 								bet.add(playerBet);
 							}
 						}
 						mainGUI.removePersistentItem(BettingGames.inst().getBetItemDraw().getSlot());
-						mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDrawing().getId(), BettingGames.inst().getBetItemDrawing().getSlot(), BettingGames.inst().getBetItemDrawing().getItemStack("{players}", getRunningPlayers().size(), "{bet}", bet.describe(isBetMoney(), isBetItems())))));
+						mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDrawing().getId(), BettingGames.inst().getBetItemDrawing().getSlot(), BettingGames.inst().getBetItemDrawing().getItemStack("{players}", ok, "{bet}", bet.describe(isBetMoney(), isBetItems())))));
 						drawingItem = true;
 						return;
 					}
@@ -129,16 +131,15 @@ public abstract class DrawGame extends Game implements Listener {
 				else {
 					--remainingDrawTime;
 				}
-
 				// update draw item
 				Bet bet = new Bet();
-				for (OfflinePlayer player : getPlayers().keySet()) {
+				for (UUID player : getPlayers().keySet()) {
 					for (Bet playerBet : getBets(player).values()) {
 						bet.add(playerBet);
 					}
 				}
 				mainGUI.removePersistentItem(drawingItem ? BettingGames.inst().getBetItemDrawing().getSlot() : BettingGames.inst().getBetItemDraw().getSlot());
-				mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDraw().getId(), BettingGames.inst().getBetItemDraw().getSlot(), BettingGames.inst().getBetItemDraw().getItemStack("{players}", getPlayers().size(), "{min_players}", DrawGame.this.minPlayersToDraw, "{time}", Utils.formatDurationSeconds(remainingDrawTime), "{bet}", bet.describe(isBetMoney(), isBetItems())))));
+				mainGUI.setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetItemDraw().getId(), BettingGames.inst().getBetItemDraw().getSlot(), BettingGames.inst().getBetItemDraw().getItemStack("{players}", ok, "{min_players}", DrawGame.this.minPlayersToDraw, "{time}", Utils.formatDurationSeconds(remainingDrawTime), "{bet}", bet.describe(isBetMoney(), isBetItems())))));
 				if (drawingItem) drawingItem = false;
 			}
 		}.runTaskTimer(BettingGames.inst(), 20L, 20L);
@@ -169,7 +170,7 @@ public abstract class DrawGame extends Game implements Listener {
 		return minPlayersToDraw;
 	}
 
-	public Map<OfflinePlayer, Map<String, Bet>> getRunningPlayers() {
+	public Map<UUID, Map<String, Bet>> getRunningPlayers() {
 		return runningPlayers;
 	}
 
@@ -177,7 +178,15 @@ public abstract class DrawGame extends Game implements Listener {
 		return getRunningBet(player, "bet");
 	}
 
+	public Bet getRunningBet(UUID player) {
+		return getRunningBet(player, "bet");
+	}
+
 	public Bet getRunningBet(OfflinePlayer player, String betId) {
+		return getRunningBet(player.getUniqueId(), betId);
+	}
+
+	public Bet getRunningBet(UUID player, String betId) {
 		Map<String, Bet> bets = getRunningBets(player);
 		if (!bets.containsKey(betId)) {
 			bets.put(betId, new Bet());
@@ -186,6 +195,10 @@ public abstract class DrawGame extends Game implements Listener {
 	}
 
 	public Map<String, Bet> getRunningBets(OfflinePlayer player) {
+		return getRunningBets(player);
+	}
+
+	public Map<String, Bet> getRunningBets(UUID player) {
 		if (!runningPlayers.containsKey(player)) {
 			runningPlayers.put(player, new HashMap<String, Bet>());
 		}
@@ -203,9 +216,9 @@ public abstract class DrawGame extends Game implements Listener {
 	// cancel all
 	@Override
 	public void cancelAll(boolean onDisable) {
-		for (OfflinePlayer player : getRunningPlayers().keySet()) {
+		for (UUID player : getRunningPlayers().keySet()) {
 			for (Bet bet : getRunningBets(player).values()) {
-				bet.give(player);
+				bet.give(Utils.getOfflinePlayer(player));
 			}
 		}
 		stop(onDisable);
@@ -216,7 +229,7 @@ public abstract class DrawGame extends Game implements Listener {
 		Bet bet = getBet(player);
 		if (!bet.isEmpty()) {
 			bet.give(player);
-			players.remove(player);
+			players.remove(player.getUniqueId());
 			updateMainGUIPlayerItem(player);
 		}
 	}
@@ -230,11 +243,12 @@ public abstract class DrawGame extends Game implements Listener {
 		// players
 		runningPlayers.clear();
 		runningPlayers.putAll(players);
-		List<OfflinePlayer> pls = Utils.asList(players.keySet());
+		List<UUID> pls = Utils.asList(players.keySet());
 		players.clear();
-		for (OfflinePlayer pl : pls) {
-			GCore.inst().getChatInputs().remove(pl);
-			updateMainGUIPlayerItem(pl);
+		for (UUID pl : pls) {
+			OfflinePlayer opl = Utils.getOfflinePlayer(pl);
+			GCore.inst().getChatInputs().remove(opl);
+			updateMainGUIPlayerItem(opl);
 		}
 		players.clear();// re-clear it another time because updateMainGUIPlayerItem fills it (getBets() create an empty bet in the list). TODO : change this because it's trash
 	}

@@ -92,7 +92,7 @@ public class BettingUtils {
 			}
 			@Override
 			protected boolean onClose(List<Player> players, int pageIndex) {
-				if (players.contains(player) && !GCore.inst().getChatInputs().containsKey(player) && game.getPlayers().containsKey(player)) {
+				if (players.contains(player) && !GCore.inst().getChatInputs().containsKey(player) && game.getPlayers().containsKey(player.getUniqueId())) {
 					new BukkitRunnable() {
 						@Override
 						public void run() {

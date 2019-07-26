@@ -2,6 +2,7 @@ package com.guillaumevdn.bettinggames.game;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -108,9 +109,9 @@ public abstract class VersusGame extends Game implements Listener {
 					if (!playerBet.isEmpty()) {
 						playerBet.give(player);
 					}
-					players.remove(player);
+					players.remove(player.getUniqueId());
 					updateMainGUIPlayerItem(player);
-					players.remove(player);
+					players.remove(player.getUniqueId());
 					// start game
 					start(betPlayer, player);
 					return true;
@@ -125,19 +126,20 @@ public abstract class VersusGame extends Game implements Listener {
 	}
 
 	// methods
-	public void start(OfflinePlayer player1, OfflinePlayer player2) {
+	public void start(OfflinePlayer offlinePlayer1, OfflinePlayer offlinePlayer2) {
+		UUID player1 = offlinePlayer1.getUniqueId(), player2 = offlinePlayer2.getUniqueId();
 		Bet bet = players.containsKey(player1) ? getBet(player1) : (players.containsKey(player2) ? getBet(player2) : null);
 		if (bet != null) {
 			// start game
-			GCore.inst().getChatInputs().remove(player1);
-			GCore.inst().getChatInputs().remove(player2);
+			GCore.inst().getChatInputs().remove(offlinePlayer1);
+			GCore.inst().getChatInputs().remove(offlinePlayer2);
 			players.remove(player1);
 			players.remove(player2);
-			updateMainGUIPlayerItem(player1);
-			updateMainGUIPlayerItem(player2);
+			updateMainGUIPlayerItem(offlinePlayer1);
+			updateMainGUIPlayerItem(offlinePlayer2);
 			players.remove(player1);// TODO : same problem, have to clear it twice because of the above method. do something about this
 			players.remove(player2);
-			RunningVersusGame running = createGame(player1, player2, bet);
+			RunningVersusGame running = createGame(offlinePlayer1, offlinePlayer2, bet);
 			running.start();
 		} else {
 			BettingGames.inst().error("Couldn't start " + getType().getId() + " game, unknown player(s)");

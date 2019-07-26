@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.bettinggames.BGLocale;
@@ -55,9 +56,9 @@ public class GameJackpot extends DrawGame {
 	private GUI gameGUI;
 	private int remainingTicks;
 	private int animationRemainingTicks, lastAnimationTicks, animationRemainingChangeTicks;
-	private OfflinePlayer currentPlayer = null;
+	private UUID currentPlayer = null;
 	private List<Integer> borderForbiddenSlots = Utils.asList(4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 22);
-	private List<OfflinePlayer> chances = new ArrayList<OfflinePlayer>();
+	private List<UUID> chances = new ArrayList<UUID>();
 
 	@Override
 	public void start() {
@@ -74,14 +75,14 @@ public class GameJackpot extends DrawGame {
 		// calculate chances
 		chances.clear();
 		BigDecimal minValue = BigDecimal.ONE;
-		for (OfflinePlayer player : getRunningPlayers().keySet()) {
+		for (UUID player : getRunningPlayers().keySet()) {
 			Bet bet = getRunningBet(player);
 			if (bet.getValue().compareTo(minValue) < 0) minValue = bet.getValue();
 		}
 		if (minValue.equals(BigDecimal.ZERO)) {
 			minValue = BigDecimal.ONE;
 		}
-		for (OfflinePlayer player : getRunningPlayers().keySet()) {
+		for (UUID player : getRunningPlayers().keySet()) {
 			Bet bet = getRunningBet(player);
 			BigDecimal divid = bet.getValue().divide(minValue, BigDecimal.ROUND_HALF_UP);
 			for (BigDecimal i = BigDecimal.ZERO; i.compareTo(divid) < 0; i = i.add(BigDecimal.ONE)) {
@@ -94,9 +95,10 @@ public class GameJackpot extends DrawGame {
 		gameGUI.createPage();
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 4, 4, Mat.NETHER_STAR, 1, " ", null)));
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_" + 22, 22, Mat.NETHER_STAR, 1, " ", null)));
-		for (OfflinePlayer player : getRunningPlayers().keySet()) {
-			if (player.isOnline()) gameGUI.open(player.getPlayer());
-			GCore.inst().getData().getStatistics().add("bettinggames_jackpot_started_" + getId(), player.getUniqueId(), 1);
+		for (UUID player : getRunningPlayers().keySet()) {
+			Player onlinePlayer = Utils.getPlayer(player);
+			if (onlinePlayer != null) gameGUI.open(onlinePlayer);
+			GCore.inst().getData().getStatistics().add("bettinggames_jackpot_started_" + getId(), player, 1);
 		}
 		// start task
 		this.runningTask = new BukkitRunnable() {
@@ -111,24 +113,26 @@ public class GameJackpot extends DrawGame {
 				if (remainingTicks == 0) {
 					// get final jackpot :D
 					Bet bet = new Bet();
-					for (OfflinePlayer player : getRunningPlayers().keySet()) {
+					for (UUID player : getRunningPlayers().keySet()) {
 						bet.add(getRunningBet(player));
 					}
 					// winner
-					OfflinePlayer winner = currentPlayer;
-					bet.give(winner);
+					UUID winner = currentPlayer;
+					OfflinePlayer offlineWinner = Utils.getOfflinePlayer(winner);
+					bet.give(offlineWinner);
 					BGLocale.MSG_BETTINGGAMES_JACKPOTWON.send(winner, "{won}", bet.describe(isBetMoney(), isBetItems()));
-					if (winner.isOnline()) {
-						getWinSound().play(winner.getPlayer());
-						GCore.inst().getData().getStatistics().add("bettinggames_jackpot_won_" + getId(), winner.getPlayer().getUniqueId(), 1);
+					if (offlineWinner.isOnline()) {
+						getWinSound().play(offlineWinner.getPlayer());
+						GCore.inst().getData().getStatistics().add("bettinggames_jackpot_won_" + getId(), offlineWinner.getPlayer().getUniqueId(), 1);
 						BettingGames.inst().getData().getUsers().getElement(winner).notifyWithdrawal();
 					}
 					// loosers
-					for (OfflinePlayer player : getRunningPlayers().keySet()) {
+					for (UUID player : getRunningPlayers().keySet()) {
 						if (!player.equals(currentPlayer)) {
-							OfflinePlayer looser = player;
-							BGLocale.MSG_BETTINGGAMES_JACKPOTLOST.send(looser, "{lost}", getRunningBet(looser).describe(isBetMoney(), isBetItems()), "{winner}", winner.getName());
-							if (looser.isOnline()) getLoseSound().play(looser.getPlayer());
+							UUID looser = player;
+							BGLocale.MSG_BETTINGGAMES_JACKPOTLOST.send(looser, "{lost}", getRunningBet(looser).describe(isBetMoney(), isBetItems()), "{winner}", offlineWinner.getName());
+							Player onlineLooser = Utils.getPlayer(looser);
+							if (onlineLooser != null) getLoseSound().play(onlineLooser);
 							break;
 						}
 					}
@@ -144,14 +148,14 @@ public class GameJackpot extends DrawGame {
 					for (int slot = 9; slot <= 17; slot++) {
 						// generate new player
 						if (slot == 17) {
-							OfflinePlayer player = Utils.random(chances);
+							UUID player = Utils.random(chances);
 							if (currentPlayer == null) currentPlayer = player;
 							double chance = Utils.countElement(chances, player) / (chances.size() / 100D);
 							gameGUI.removeRegularItem(slot, true);
 							gameGUI
 							.setRegularItem(new ClickeableItem(GUI
 									.getPlayerHead(slot, UUID.randomUUID()
-											.toString().split("-")[0], player
+											.toString().split("-")[0], Utils.getOfflinePlayer(player)
 											.getName(), BGLocale.GUI_BETTINGGAMES_JACKPOTPLAYERITEMLORE.getLines("{chance}", Utils.round(chance)))));
 						}
 						// move player if exists
@@ -164,14 +168,14 @@ public class GameJackpot extends DrawGame {
 								gameGUI.removeRegularItem(slot, true);
 								gameGUI.setRegularItem(new ClickeableItem(neighbourItem));
 								if (slot == 13) {
-									currentPlayer = Utils.getOfflinePlayer(Utils.unformat(neighbourItem.getName()));
+									currentPlayer = Utils.getOfflinePlayer(Utils.unformat(neighbourItem.getName())).getUniqueId();
 								}
 							}
 						}
 					}
 					// sound
 					if (getAnimationSound() != null) {
-						getAnimationSound().play(Utils.getOnlinePlayersOf(getRunningPlayers().keySet()), 0.5F, 1F);
+						getAnimationSound().play(Utils.getOnlinePlayersOfUUID(getRunningPlayers().keySet()), 0.5F, 1F);
 					}
 					// change borders
 					BettingUtils.changeBorders(gameGUI, borderForbiddenSlots);

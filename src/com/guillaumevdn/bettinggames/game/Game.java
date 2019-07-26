@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.bukkit.OfflinePlayer;
 
 import com.guillaumevdn.bettinggames.util.Bet;
-
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.GUI;
@@ -29,7 +29,7 @@ public abstract class Game {
 	protected List<String> customCommands = new ArrayList<String>();
 	protected Perm permission = null;
 	private boolean betMoney, betItems;
-	protected Map<OfflinePlayer, Map<String, Bet>> players = new HashMap<OfflinePlayer, Map<String, Bet>>();
+	protected Map<UUID, Map<String, Bet>> players = new HashMap<UUID, Map<String, Bet>>();
 
 	public Game(GameType type, String id) {
 		this.id = id;
@@ -142,8 +142,12 @@ public abstract class Game {
 		return betMoney;
 	}
 
-	public Map<OfflinePlayer, Map<String, Bet>> getPlayers() {
+	public Map<UUID, Map<String, Bet>> getPlayers() {
 		return players;
+	}
+
+	public Bet getBet(UUID player) {
+		return getBet(player, "bet");
 	}
 
 	public Bet getBet(OfflinePlayer player) {
@@ -151,6 +155,10 @@ public abstract class Game {
 	}
 
 	public Bet getBet(OfflinePlayer player, String betId) {
+		return getBet(player.getUniqueId(), betId);
+	}
+
+	public Bet getBet(UUID player, String betId) {
 		Map<String, Bet> bets = getBets(player);
 		if (!bets.containsKey(betId)) {
 			bets.put(betId, new Bet());
@@ -159,6 +167,10 @@ public abstract class Game {
 	}
 
 	public Map<String, Bet> getBets(OfflinePlayer player) {
+		return getBets(player.getUniqueId());
+	}
+
+	public Map<String, Bet> getBets(UUID player) {
 		if (!players.containsKey(player)) {
 			players.put(player, new HashMap<String, Bet>());
 		}
