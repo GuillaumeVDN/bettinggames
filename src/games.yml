@@ -18,6 +18,7 @@ games:
     open_commands:
       - '/crash'
     #permission: my.permission
+    #win_broadcast_message: '&6{player} won {won} in the casino !'
     bet_money: true
     bet_items: true
     # draw game generic settings
@@ -54,6 +55,7 @@ games:
     open_commands:
       - '/jackpot'
     #permission: my.permission
+    #win_broadcast_message: '&6{player} won {won} in the casino !'
     bet_money: true
     bet_items: true
     # draw game generic settings
@@ -81,6 +83,7 @@ games:
     open_commands:
       - '/wheel'
     #permission: my.permission
+    #win_broadcast_message: '&6{player} won {won} in the casino !'
     bet_money: true
     bet_items: true
     # draw game generic settings
@@ -128,6 +131,7 @@ games:
       - '/coinflip'
       - '/cf'
     #permission: my.permission
+    #win_broadcast_message: '&6{player} won {won} in the casino !'
     bet_money: true
     bet_items: true
     # versus game generic settings
@@ -171,6 +175,7 @@ games:
       - '/rockpaperscissors'
       - '/rps'
     #permission: my.permission
+    #win_broadcast_message: '&6{player} won {won} in the casino !'
     bet_money: true
     bet_items: true
     # versus game generic settings
@@ -200,6 +205,7 @@ games:
       - '/bargamble'
       - '/bar'
     #permission: my.permission
+    #win_broadcast_message: '&6{player} won {won} in the casino !'
     bet_money: true
     bet_items: true
     # bargamble settings
@@ -247,6 +253,7 @@ games:
     open_commands:
       - '/upgrade'
     #permission: my.permission
+    #win_broadcast_message: '&6{player} won {won} in the casino !'
     bet_money: true
     bet_items: true
     # upgrade settings

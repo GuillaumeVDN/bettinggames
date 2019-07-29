@@ -126,6 +126,9 @@ public class GameJackpot extends DrawGame {
 						GCore.inst().getData().getStatistics().add("bettinggames_jackpot_won_" + getId(), offlineWinner.getPlayer().getUniqueId(), 1);
 						BettingGames.inst().getData().getUsers().getElement(winner).notifyWithdrawal();
 					}
+					if (winBroadcastMessage != null) {
+						winBroadcastMessage.broadcast("{player}", offlineWinner.getName(), "{won}", bet.describe(isBetMoney(), isBetItems()));
+					}
 					// loosers
 					for (UUID player : getRunningPlayers().keySet()) {
 						if (!player.equals(currentPlayer)) {

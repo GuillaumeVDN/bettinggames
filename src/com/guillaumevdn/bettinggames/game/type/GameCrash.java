@@ -163,6 +163,9 @@ public class GameCrash extends DrawGame {
 									getWinSound().play(player.getPlayer());
 									BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
 								}
+								if (winBroadcastMessage != null) {
+									winBroadcastMessage.broadcast("{player}", player.getName(), "{won}", bet.describe(isBetMoney(), isBetItems()));
+								}
 							}
 							// lost
 							else {

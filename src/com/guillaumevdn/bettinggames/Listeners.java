@@ -111,6 +111,10 @@ public class Listeners implements Listener {
 				GCore.inst().getData().getStatistics().add("bettinggames_bargamble_started_" + split[0], player.getUniqueId(), 1);
 				if (backPercentage >= 100D) GCore.inst().getData().getStatistics().add("bettinggames_bargamble_won_" + split[0], player.getUniqueId(), 1);
 				(backPercentage >= 100D ? BGLocale.MSG_BETTINGGAMES_BARGAMBLEWON : BGLocale.MSG_BETTINGGAMES_BARGAMBLELOST).send(player, "{amount}", Utils.round(newAmount), "{percentage}", Utils.round(backPercentage), "{name}", bargambleItem.getItemName());
+				// broadcast
+				if (game.getWinBroadcastMessage() != null && backPercentage >= 100d) {
+					game.getWinBroadcastMessage().broadcast("{player}", player.getName(), "{won}", Utils.round(newAmount) + "$");
+				}
 			}
 		}
 	}
