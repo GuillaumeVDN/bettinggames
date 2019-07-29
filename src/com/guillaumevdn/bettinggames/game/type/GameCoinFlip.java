@@ -13,7 +13,6 @@ import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.game.VersusGame;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
@@ -154,6 +153,9 @@ public class GameCoinFlip extends VersusGame {
 							game.getWinSound().play(winner.getPlayer());
 							BettingGames.inst().getData().getUsers().getElement(winner).notifyWithdrawal();
 							GCore.inst().getData().getStatistics().add("bettinggames_coinflip_won_" + game.getId(), winner.getUniqueId(), 1);
+						}
+						if (game.winBroadcastMessage != null) {
+							game.winBroadcastMessage.broadcast("{player}", winner.getName(), "{won}", getBet().describe(game.isBetMoney(), game.isBetItems()));
 						}
 						// looser
 						BGLocale.MSG_BETTINGGAMES_COINFLIPLOST.send(looser, "{lost}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", winner.getName());

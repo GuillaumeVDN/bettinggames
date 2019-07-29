@@ -13,6 +13,7 @@ import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.gcore.lib.Perm;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.GUI;
+import com.guillaumevdn.gcore.lib.messenger.Text;
 import com.guillaumevdn.gcore.lib.util.Utils;
 import com.guillaumevdn.gcore.lib.versioncompat.sound.Sound;
 
@@ -28,6 +29,7 @@ public abstract class Game {
 	protected BigDecimal betLimit, betMinMoney;
 	protected List<String> customCommands = new ArrayList<String>();
 	protected Perm permission = null;
+	protected Text winBroadcastMessage = null;
 	private boolean betMoney, betItems;
 	protected Map<UUID, Map<String, Bet>> players = new HashMap<UUID, Map<String, Bet>>();
 
@@ -82,6 +84,10 @@ public abstract class Game {
 		if (config.contains(path + ".permission")) {
 			permission = new Perm(null, config.getString(path + ".permission", null));
 		}
+		// win broadcast message
+		if (config.contains(path + ".win_broadcast_message")) {
+			winBroadcastMessage = new Text("en_US", config.getListFormatted(path + ".win_broadcast_message", null));
+		}
 		// bet money
 		betMoney = config.getBoolean(path + ".bet_money", true);
 		// bet items
@@ -132,6 +138,10 @@ public abstract class Game {
 
 	public Perm getPermission() {
 		return permission;
+	}
+	
+	public Text getWinBroadcastMessage() {
+		return winBroadcastMessage;
 	}
 
 	public boolean isBetItems() {

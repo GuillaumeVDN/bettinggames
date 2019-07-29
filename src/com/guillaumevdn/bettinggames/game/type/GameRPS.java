@@ -254,6 +254,9 @@ public class GameRPS extends VersusGame {
 				game.getWinSound().play(winner.getPlayer().getPlayer());
 				BettingGames.inst().getData().getUsers().getElement(winner.getPlayer()).notifyWithdrawal();
 			}
+			if (game.winBroadcastMessage != null) {
+				game.winBroadcastMessage.broadcast("{player}", winner.getPlayer().getName(), "{won}", getBet().describe(game.isBetMoney(), game.isBetItems()));
+			}
 			// looser
 			BGLocale.MSG_BETTINGGAMES_RPSLOST.send(looser.getPlayer(), "{lost}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", winner.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
 			if (looser.getPlayer().isOnline()) game.getLoseSound().play(looser.getPlayer().getPlayer());

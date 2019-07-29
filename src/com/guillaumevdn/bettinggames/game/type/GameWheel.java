@@ -18,7 +18,6 @@ import com.guillaumevdn.bettinggames.game.DrawGame;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
-
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
@@ -186,6 +185,9 @@ public class GameWheel extends DrawGame {
 							if (offlinePlayer.isOnline()) {
 								getWinSound().play(offlinePlayer.getPlayer());
 								BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
+							}
+							if (winBroadcastMessage != null) {
+								winBroadcastMessage.broadcast("{player}", offlinePlayer.getName(), "{won}", newBet.describe(isBetMoney(), isBetItems()));
 							}
 						}
 					}

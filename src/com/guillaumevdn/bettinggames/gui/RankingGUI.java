@@ -136,7 +136,7 @@ public class RankingGUI extends GUI {
 		i = 0;
 		for (final UUID playerUUID : top) {
 			if (++i > limit) break;
-			OfflinePlayer player = Utils.getOfflinePlayer(playerUUID);
+			final OfflinePlayer player = Utils.getOfflinePlayer(playerUUID);
 			if (player == null || player.getName() == null || player.getName().equals("null")) continue;
 			PlayerData playerData = players.get(playerUUID);
 			final List<String> pointsDetail = new ArrayList<String>(), lorePointsDetail = new ArrayList<String>();
@@ -152,9 +152,9 @@ public class RankingGUI extends GUI {
 			}
 			ClickeableItem item = new ClickeableItem(GUI.getPlayerHead(-1, "player_" + player.getName(), playerUUID.equals(who.getUniqueId()) ? "§6§l" : "§6", player.getName(), BGLocale.GUI_BETTINGGAMES_RANKINGPLAYERLORE.getLines("{ranking}", rankings.get(playerUUID), "{points}", players.get(playerUUID).getTotalWon(), "{detailed_points}", lorePointsDetail))) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
-					BGLocale.MISC_BETTINGGAMES_PLAYERPROFILE.send(player, "{player}", player.getName(), "{ranking}", rankings.get(playerUUID), "{total_points}", players.get(playerUUID).getTotalWon(), "{detailed_points}", pointsDetail);
-					player.closeInventory();
+				public boolean onClick(Player clicker, ClickType clickType, GUI gui, int pageIndex) {
+					BGLocale.MISC_BETTINGGAMES_PLAYERPROFILE.send(clicker, "{player}", player.getName(), "{ranking}", rankings.get(playerUUID), "{total_points}", players.get(playerUUID).getTotalWon(), "{detailed_points}", pointsDetail);
+					clicker.closeInventory();
 					return true;
 				}
 			};

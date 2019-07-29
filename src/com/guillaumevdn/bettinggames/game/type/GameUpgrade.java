@@ -1,5 +1,6 @@
 package com.guillaumevdn.bettinggames.game.type;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -13,10 +14,10 @@ import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.game.Game;
 import com.guillaumevdn.bettinggames.game.GameType;
+import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
@@ -255,6 +256,9 @@ public class GameUpgrade extends Game implements Listener {
 							GCore.inst().getData().getStatistics().add("bettinggames_upgrade_won_" + game.getId(), player.getUniqueId(), 1);
 							BGLocale.MSG_BETTINGGAMES_UPGRADEWON.send(player);
 							BettingGames.inst().getData().getUsers().getElement(player).notifyWithdrawal();
+							if (game.winBroadcastMessage != null) {
+								game.winBroadcastMessage.broadcast("{player}", player.getName(), "{won}", new Bet(BigDecimal.ZERO, Utils.asList(result.getResult().getItemStack())).describe(false, true));
+							}
 						}
 						// lost
 						else {
