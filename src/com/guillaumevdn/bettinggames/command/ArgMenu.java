@@ -26,7 +26,7 @@ public class ArgMenu extends CommandArgument {
 
 	@Override
 	public void perform(CommandCall call) {
-		CommandSender sender = call.getSenderAsPlayer();
+		CommandSender sender = call.getSender();
 		Player target = paramPlayer.getPlayer(call, true);
 		if (target != null) {
 			boolean self = sender.getName().equalsIgnoreCase(target.getName());
