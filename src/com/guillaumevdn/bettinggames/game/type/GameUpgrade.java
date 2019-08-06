@@ -111,10 +111,9 @@ public class GameUpgrade extends Game implements Listener {
 				// add clickeable item
 				mainGUI.setRegularItem(new ClickeableItem(upgradeItem.item) {
 					@Override
-					public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 						new RunningUpgrade(GameUpgrade.this, upgradeItem, player).start();
 						BGLocale.MSG_BETTINGGAMES_UPGRADESTART.send(player);
-						return true;
 					}
 				});
 			}
@@ -228,22 +227,22 @@ public class GameUpgrade extends Game implements Listener {
 				it.setLore(BGLocale.GUI_BETTINGGAMES_UPGRADEITEMLORE.getLines("{cost}", Utils.round(result.getMoneyCost()), "{chance}", result.getChance()));
 				gui.setRegularItem(new ClickeableItem(it) {
 					@Override
-					public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 						// no money
 						double balance = GCore.inst().getEconomyHandler().get(player);
 						if (balance < result.getMoneyCost()) {
 							GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(result.getMoneyCost()));
-							return true;
+							return;
 						}
 						// no space
 						if (player.getInventory().firstEmpty() == -1) {
 							BGLocale.MSG_BETTINGGAMES_UPGRADENOSPACE.send(player);
-							return true;
+							return;
 						}
 						// no item
 						if (!upgradeItem.item.contains(player.getInventory())) {
 							BGLocale.MSG_BETTINGGAMES_UPGRADENOITEM.send(player);
-							return true;
+							return;
 						}
 						// buy
 						GCore.inst().getEconomyHandler().take(player, result.getMoneyCost());
@@ -266,7 +265,6 @@ public class GameUpgrade extends Game implements Listener {
 						}
 						// stop
 						stop();
-						return true;
 					}
 				});
 			}

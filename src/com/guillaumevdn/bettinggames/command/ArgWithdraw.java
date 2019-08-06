@@ -50,14 +50,12 @@ public class ArgWithdraw extends CommandArgument {
 			final ItemData itemData = new ItemData(id, item);
 			gui.setRegularItem(new ClickeableItem(itemData) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					// withdraw item
 					user.removeItemWithdrawal(item);
 					gui.removeRegularItem(id);
 					// give item
 					itemData.give(player);
-					// return
-					return true;
 				}
 			});
 		}

@@ -16,9 +16,9 @@ import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class ArgMenu extends CommandArgument {
 
-	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", BGPerm.BETTINGGAMES_COMMAND_MENUOTHERS, true, false);
-	private static final Param paramMenu = new Param(Utils.asList("menu", "m"), "name", null, true, false);
-	private static final Param paramGame = new Param(Utils.asList("game", "g"), "name", null, true, false);
+	private static final Param paramPlayer = new Param(Utils.asList("player", "p"), "name", BGPerm.BETTINGGAMES_COMMAND_MENUOTHERS, false, false);
+	private static final Param paramMenu = new Param(Utils.asList("menu", "m"), "name", null, false, false);
+	private static final Param paramGame = new Param(Utils.asList("game", "g"), "name", null, false, false);
 
 	public ArgMenu() {
 		super(BettingGames.inst(), Utils.asList("menu", "see"), "open casino menu", BGPerm.BETTINGGAMES_COMMAND_MENU, false, paramPlayer, paramMenu, paramGame);

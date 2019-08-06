@@ -174,7 +174,7 @@ public class BettingGames extends GPlugin implements Listener {
 		if (backItem != null) {
 			this.backItem = new ClickeableItem(backItem) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					if (lastGUIs.containsKey(player) && lastGUIs.get(player).isRegistered()) {
 						lastGUIs.get(player).open(player);
 					} else {
@@ -186,7 +186,6 @@ public class BettingGames extends GPlugin implements Listener {
 							mainGUI.open(player);
 						}
 					}
-					return true;
 				}
 			};
 		}

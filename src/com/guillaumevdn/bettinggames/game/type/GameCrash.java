@@ -110,7 +110,7 @@ public class GameCrash extends DrawGame {
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_23", 23, Mat.NETHER_STAR, 1, " ", null)));
 		gameGUI.setRegularItem(new ClickeableItem(new ItemData("item_stop", 31, Mat.ENDER_PEARL, 1, BGLocale.GUI_BETTINGGAMES_STOPITEM.getLines().get(0), null)) {
 			@Override
-			public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+			public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 				if (isRunning()) {
 					if (stopped.containsKey(player.getUniqueId())) {
 						BGLocale.MSG_BETTINGGAMES_CRASHALREADYSTOPPED.send(player, "{value}", Utils.round(stopped.get(player.getUniqueId())));
@@ -121,7 +121,6 @@ public class GameCrash extends DrawGame {
 						BGLocale.MSG_BETTINGGAMES_CRASHSTOPPED.send(player, "{value}", Utils.round(stopped.get(player.getUniqueId())));
 					}
 				}
-				return true;
 			}
 		});
 		for (UUID player : getRunningPlayers().keySet()) {

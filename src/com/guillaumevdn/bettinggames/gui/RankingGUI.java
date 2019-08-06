@@ -122,11 +122,10 @@ public class RankingGUI extends GUI {
 			setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getRankingSelfPageItem().getId(), BettingGames.inst().getRankingSelfPageItem().getSlot(),
 					BettingGames.inst().getRankingSelfPageItem().getItemStack("{ranking}", whoRanking == -1 ? "/" : whoRanking))) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					if (whoPageIndex != -1 && pageIndex != whoPageIndex) {
 						open(player, whoPageIndex);
 					}
-					return true;
 				}
 			});
 		}
@@ -152,10 +151,9 @@ public class RankingGUI extends GUI {
 			}
 			ClickeableItem item = new ClickeableItem(GUI.getPlayerHead(-1, "player_" + player.getName(), playerUUID.equals(who.getUniqueId()) ? "§6§l" : "§6", player.getName(), BGLocale.GUI_BETTINGGAMES_RANKINGPLAYERLORE.getLines("{ranking}", rankings.get(playerUUID), "{points}", players.get(playerUUID).getTotalWon(), "{detailed_points}", lorePointsDetail))) {
 				@Override
-				public boolean onClick(Player clicker, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player clicker, ClickType clickType, GUI gui, int pageIndex) {
 					BGLocale.MISC_BETTINGGAMES_PLAYERPROFILE.send(clicker, "{player}", player.getName(), "{ranking}", rankings.get(playerUUID), "{total_points}", players.get(playerUUID).getTotalWon(), "{detailed_points}", pointsDetail);
 					clicker.closeInventory();
-					return true;
 				}
 			};
 			setRegularItem(item);

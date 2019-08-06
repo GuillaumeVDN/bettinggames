@@ -17,9 +17,8 @@ import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.game.Game;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
@@ -151,24 +150,23 @@ public class GameBargamble extends Game implements Listener {
 				// add clickeable item
 				mainGUI.setRegularItem(new ClickeableItem(new ItemData("bargamble_item_" + bargambleItem.id, bargambleItem.itemSlot, item)) {
 					@Override
-					public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 						// no money
 						double balance = GCore.inst().getEconomyHandler().get(player);
 						if (balance < bargambleItem.moneyCost) {
 							GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bargambleItem.moneyCost));
-							return true;
+							return;
 						}
 						// no space
 						if (player.getInventory().firstEmpty() == -1) {
 							BGLocale.MSG_BETTINGGAMES_BARGAMBLENOSPACE.send(player);
-							return true;
+							return;
 						}
 						// buy
 						GCore.inst().getEconomyHandler().take(player, bargambleItem.moneyCost);
 						player.getInventory().addItem(item);
 						player.updateInventory();
 						BGLocale.MSG_BETTINGGAMES_BARGAMBLEBUY.send(player, "{name}", bargambleItem.itemName);
-						return true;
 					}
 				});
 				// add return item
@@ -178,7 +176,7 @@ public class GameBargamble extends Game implements Listener {
 			}
 		}
 		// start animation task
-		(this.animationTask = new MainAnimationTask(mainGUI, Utils.asList(BettingGames.inst().getBackItem() != null ? BettingGames.inst().getBetItem().getSlot() : -1))).runTaskTimer(BettingGames.inst(), 4L, 4L);
+		(this.animationTask = new MainAnimationTask(mainGUI, Utils.emptyList(Integer.class))).runTaskTimer(BettingGames.inst(), 4L, 4L);
 	}
 
 	@Override

@@ -75,9 +75,8 @@ public abstract class DrawGame extends Game implements Listener {
 		};
 		mainGUI.setPersistentItem(new ClickeableItem(BettingGames.inst().getBetItem()) {
 			@Override
-			public boolean onClick(final Player player, ClickType clickType, GUI gui, int pageIndex) {
+			public void onClick(final Player player, ClickType clickType, GUI gui, int pageIndex) {
 				takeBet(player);
-				return true;
 			}
 		});
 		// add return item
