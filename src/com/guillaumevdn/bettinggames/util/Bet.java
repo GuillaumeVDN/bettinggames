@@ -186,7 +186,7 @@ public class Bet {
 		// describe
 		List<String> description = Utils.emptyList();
 		for (ItemStack item : amounts.keySet()) {
-			description.add("§7- " + amounts.get(item) + "x " + Mat.from(item).getModernName().toLowerCase().replace("_", " "));
+			description.add("§7- " + amounts.get(item) + "x " + Mat.fromItem(item).getModernName().toLowerCase().replace("_", " "));
 			if (item.getItemMeta().hasDisplayName()) {
 				description.add("§7  " + item.getItemMeta().getDisplayName());
 			}

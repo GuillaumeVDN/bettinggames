@@ -39,7 +39,7 @@ public class ArgMenu extends CommandArgument {
 						sender.sendMessage(Messenger.Level.SEVERE_ERROR.format(BettingGames.inst().getName(), "Could not find any game with id '" + gameId + "'."));
 						BettingGames.inst().warning("Trying to open game GUI " + gameId + " but doesn't exist (from command, sender " + sender.getName() + " " + (!self ? ", target " + target.getName() : "") + ")");
 					} else {
-						if (game.getPermission() != null ? game.getPermission().has(target) : true) {
+						if (game.getPermission() != null ? game.getPermission().has(sender) : true) {
 							game.getMainGUI().open(target);
 						} else {
 							GLocale.MSG_GENERIC_NOPERMISSION.send(target, "{plugin}", BettingGames.inst().getName());

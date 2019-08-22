@@ -67,7 +67,7 @@ public class BettingUtils {
 					return;
 				}
 				// null item
-				if (Mat.from(item).isAir()) {
+				if (Mat.fromItem(item).isAir()) {
 					return;
 				}
 				// can't bet
