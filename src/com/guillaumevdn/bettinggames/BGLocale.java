@@ -449,7 +449,7 @@ public class BGLocale {
 			);
 
 	public static final Text MISC_BETTINGGAMES_BARGAMBLE = new Text(
-			"MISC_BETTINGGAMES_PLAYERPROFILEDETAIL", file,
+			"MISC_BETTINGGAMES_BARGAMBLE", file,
 			"en_US", "Bargamble"
 			);
 

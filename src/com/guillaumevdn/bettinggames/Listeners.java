@@ -25,7 +25,9 @@ import com.guillaumevdn.bettinggames.util.BettingUtils;
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
+import com.guillaumevdn.gcore.lib.material.Mat;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.libs.de.tr7zw.itemnbtapi.NBTItem;
 
 public class Listeners implements Listener {
 
@@ -74,7 +76,56 @@ public class Listeners implements Listener {
 	public void event(PlayerItemConsumeEvent event) {
 		ItemStack item = event.getItem();
 		Player player = event.getPlayer();
-		if (item != null && item.getItemMeta().hasLore()) {
+		if (item != null && !Mat.fromItem(item).isAir()) {
+			try {
+				// no keys
+				NBTItem nbtItem = new NBTItem(item);
+				if (!nbtItem.hasKey("bettinggames_bargamble_gameid") || !nbtItem.hasKey("bettinggames_bargamble_itemid")) {
+					return;
+				}
+				String gameId = nbtItem.getString("bettinggames_bargamble_gameid");
+				String itemId = nbtItem.getString("bettinggames_bargamble_itemid");
+				if (gameId == null || itemId == null) {
+					return;
+				}
+				// unknown game
+				Game game = BettingGames.inst().getGameManager().getGames().get(gameId);
+				if (!Utils.instanceOf(game, GameBargamble.class)) {
+					BGLocale.MSG_BETTINGGAMES_UNKNOWNBARGAMBLE.send(player, "{game}", gameId, "{item}", itemId);
+					return;
+				}
+				// unknown item
+				BargambleItem bargambleItem = ((GameBargamble) game).getBargambleItem(itemId);
+				if (bargambleItem == null) {
+					BGLocale.MSG_BETTINGGAMES_UNKNOWNBARGAMBLE.send(player, "{game}", gameId, "{item}", itemId);
+					return;
+				}
+				// calculate chances
+				List<BargambleChance> chances = new ArrayList<BargambleChance>();
+				for (BargambleChance chance : bargambleItem.getChances()) {
+					for (int i = 0; i < chance.getChance(); i++) {
+						chances.add(chance);
+					}
+				}
+				// get random chance and percentage
+				BargambleChance chance = Utils.random(chances);
+				double backPercentage = Utils.randomDouble(chance.getMinPercentage(), chance.getMaxPercentage());
+				// take the item from the player
+				new ItemData(item).remove(player.getInventory(), 1);
+				player.updateInventory();
+				// apply to player
+				double newAmount = bargambleItem.getMoneyCost() / 100D * backPercentage;
+				GCore.inst().getEconomyHandler().give(player, newAmount);
+				GCore.inst().getData().getStatistics().add("bettinggames_bargamble_started_" + gameId, player.getUniqueId(), 1);
+				if (backPercentage >= 100D) GCore.inst().getData().getStatistics().add("bettinggames_bargamble_won_" + gameId, player.getUniqueId(), 1);
+				(backPercentage >= 100D ? BGLocale.MSG_BETTINGGAMES_BARGAMBLEWON : BGLocale.MSG_BETTINGGAMES_BARGAMBLELOST).send(player, "{amount}", Utils.round(newAmount), "{percentage}", Utils.round(backPercentage), "{name}", bargambleItem.getItemName());
+				// broadcast
+				if (game.getWinBroadcastMessage() != null && backPercentage >= 100d) {
+					game.getWinBroadcastMessage().broadcast("{player}", player.getName(), "{won}", Utils.round(newAmount) + "$");
+				}
+			} catch (Throwable ignored) {}
+		}
+		/*if (item != null && item.getItemMeta().hasLore()) {
 			String lore = item.getItemMeta().getLore().get(item.getItemMeta().getLore().size() - 1);
 			// it's a bargamble item
 			if (lore.startsWith("§7§oBargamble : ")) {
@@ -116,7 +167,7 @@ public class Listeners implements Listener {
 					game.getWinBroadcastMessage().broadcast("{player}", player.getName(), "{won}", Utils.round(newAmount) + "$");
 				}
 			}
-		}
+		}*/
 	}
 
 	@EventHandler

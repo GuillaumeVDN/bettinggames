@@ -16,7 +16,6 @@ import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
@@ -141,7 +140,7 @@ public class RankingGUI extends GUI {
 			final List<String> pointsDetail = new ArrayList<String>(), lorePointsDetail = new ArrayList<String>();
 			for (GameType gameType : Utils.asSortedList(gameTypes, gameTypeComparator)) {
 				int won = playerData.getWon(gameType), started = playerData.getStarted(gameType);
-				if (started > 0) {
+				if (started > 0 || won > 0) {
 					String winRate = Utils.round(((double) won) / ((double) started) * 100D);
 					pointsDetail.add(BGLocale.MISC_BETTINGGAMES_PLAYERPROFILEDETAIL.getLine("{name}", gameType.getName(), "{ranking}", rankings.get(playerUUID),
 							"{won}", won, "{started}", started, "{won_plural}", Utils.getPlural(won), "{started_plural}", Utils.getPlural(started), "{win_rate}", winRate));
