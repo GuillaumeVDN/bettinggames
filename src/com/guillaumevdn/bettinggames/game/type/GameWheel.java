@@ -98,9 +98,8 @@ public class GameWheel extends DrawGame {
 		for (final Choice choice : choices.values()) {
 			gui.setRegularItem(new ClickeableItem(new ItemData("choice_" + choice.name, -1, choice.type, 1, "§6" + choice.name, null)) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					BettingUtils.takeBet(player, GameWheel.this, choice.name);
-					return true;
 				}
 			});
 		}

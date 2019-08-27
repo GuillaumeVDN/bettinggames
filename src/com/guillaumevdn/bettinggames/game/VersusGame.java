@@ -59,9 +59,8 @@ public abstract class VersusGame extends Game implements Listener {
 		// bet item
 		mainGUI.setPersistentItem(new ClickeableItem(BettingGames.inst().getBetItem()) {
 			@Override
-			public boolean onClick(final Player bettor, ClickType clickType, GUI gui, int pageIndex) {
+			public void onClick(final Player bettor, ClickType clickType, GUI gui, int pageIndex) {
 				BettingUtils.takeBet(bettor, VersusGame.this);
-				return true;
 			}
 		});
 		// add return item
@@ -83,11 +82,11 @@ public abstract class VersusGame extends Game implements Listener {
 		if (!bet.isEmpty()) {
 			mainGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(-1, betPlayer.getName(), new Replacer("{bet}", bet.describe(isBetMoney(), isBetItems()), "{items_detail}", bet.describeItems()).apply(mainGUIPlayerItemLore))) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					// challenge himself
 					if (player.equals(betPlayer)) {
 						BGLocale.MSG_BETTINGGAMES_CANTCHALLENGESELF.send(player);
-						return true;
+						return;
 					}
 					// money to take
 					BigDecimal moneyToTake = bet.getMoney();
@@ -98,7 +97,7 @@ public abstract class VersusGame extends Game implements Listener {
 					double balance = GCore.inst().getEconomyHandler().get(player);
 					if (new BigDecimal(balance).compareTo(moneyToTake) < 0) {
 						GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bet.getValue()));
-						return true;
+						return;
 					}
 					// take money
 					GCore.inst().getEconomyHandler().take(player, moneyToTake);
@@ -114,7 +113,6 @@ public abstract class VersusGame extends Game implements Listener {
 					players.remove(player.getUniqueId());
 					// start game
 					start(betPlayer, player);
-					return true;
 				}
 			});
 		}

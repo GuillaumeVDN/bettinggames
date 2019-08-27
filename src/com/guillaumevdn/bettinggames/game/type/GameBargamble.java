@@ -17,14 +17,14 @@ import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.game.Game;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
-
-import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.GCore;
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
 import com.guillaumevdn.gcore.lib.gui.GUI;
 import com.guillaumevdn.gcore.lib.gui.ItemData;
 import com.guillaumevdn.gcore.lib.util.Utils;
+import com.guillaumevdn.gcore.libs.de.tr7zw.itemnbtapi.NBTItem;
 
 public class GameBargamble extends Game implements Listener {
 
@@ -84,7 +84,7 @@ public class GameBargamble extends Game implements Listener {
 				if (config.contains(path + ".gui_items." + key + ".lore")) {
 					itemLore.addAll(config.getListFormatted(path + ".gui_items." + key + ".lore", null));
 				}
-				itemLore.add("§7§oBargamble : " + getId() + "/" + key + "/" + Utils.round(cost));
+				//itemLore.add("§7§oBargamble : " + getId() + "/" + key + "/" + Utils.round(cost));
 				// add item if valid
 				if (potionType != null && cost > 1 && !chances.isEmpty() && itemName != null) {
 					items.add(new BargambleItem(key, potionType, itemSlot, itemName, itemLore, cost, chances));
@@ -143,32 +143,37 @@ public class GameBargamble extends Game implements Listener {
 				final BargambleItem bargambleItem = (BargambleItem) obj;
 				// create item
 				Potion potion = new Potion(bargambleItem.potionType);
-				final ItemStack item = potion.toItemStack(1);
+				ItemStack item = potion.toItemStack(1);
 				ItemMeta meta = item.getItemMeta();
 				meta.setDisplayName(bargambleItem.itemName);
 				meta.setLore(bargambleItem.itemLore);
 				item.setItemMeta(meta);
+				// set nbt
+				NBTItem nbtItem = new NBTItem(item);
+				nbtItem.setString("bettinggames_bargamble_gameid", getId());
+				nbtItem.setString("bettinggames_bargamble_itemid", bargambleItem.getId());
+				item = nbtItem.getItem();
 				// add clickeable item
+				final ItemStack finalItem = item;
 				mainGUI.setRegularItem(new ClickeableItem(new ItemData("bargamble_item_" + bargambleItem.id, bargambleItem.itemSlot, item)) {
 					@Override
-					public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 						// no money
 						double balance = GCore.inst().getEconomyHandler().get(player);
 						if (balance < bargambleItem.moneyCost) {
 							GLocale.MSG_GENERIC_NOMONEY.send(player, "{plugin}", BettingGames.inst().getName(), "{balance}", Utils.round(balance), "{money}", Utils.round(bargambleItem.moneyCost));
-							return true;
+							return;
 						}
 						// no space
 						if (player.getInventory().firstEmpty() == -1) {
 							BGLocale.MSG_BETTINGGAMES_BARGAMBLENOSPACE.send(player);
-							return true;
+							return;
 						}
 						// buy
 						GCore.inst().getEconomyHandler().take(player, bargambleItem.moneyCost);
-						player.getInventory().addItem(item);
+						player.getInventory().addItem(finalItem);
 						player.updateInventory();
 						BGLocale.MSG_BETTINGGAMES_BARGAMBLEBUY.send(player, "{name}", bargambleItem.itemName);
-						return true;
 					}
 				});
 				// add return item
@@ -178,7 +183,7 @@ public class GameBargamble extends Game implements Listener {
 			}
 		}
 		// start animation task
-		(this.animationTask = new MainAnimationTask(mainGUI, Utils.asList(BettingGames.inst().getBackItem() != null ? BettingGames.inst().getBetItem().getSlot() : -1))).runTaskTimer(BettingGames.inst(), 4L, 4L);
+		(this.animationTask = new MainAnimationTask(mainGUI, Utils.emptyList(Integer.class))).runTaskTimer(BettingGames.inst(), 4L, 4L);
 	}
 
 	@Override

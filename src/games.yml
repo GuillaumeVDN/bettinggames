@@ -233,7 +233,6 @@ games:
           - '&a135% &7to &a150% &7back : 10%'
           - '&a150% &7to &a175% &7back : 4%'
           - '&a150% &7to &a200% &7back : 1%'
-          - ' '
       11:
         bargamble_item: false
         slot: 11

@@ -28,8 +28,8 @@ public class BetItemsManager {
 	}
 
 	public BigDecimal getStackValue(ItemStack item) {
-		Mat mat = Mat.from(item);
-		if (!materials.containsKey(Mat.from(item))) {
+		Mat mat = Mat.fromItem(item);
+		if (!materials.containsKey(Mat.fromItem(item))) {
 			return BigDecimal.ZERO;
 		}
 		BigDecimal value = materials.get(mat).multiply(new BigDecimal(item.getAmount()));
@@ -43,7 +43,7 @@ public class BetItemsManager {
 	}
 
 	public boolean canBet(ItemStack item) {
-		return materials.containsKey(Mat.from(item));
+		return materials.containsKey(Mat.fromItem(item));
 	}
 
 	// methods
@@ -66,7 +66,7 @@ public class BetItemsManager {
 
 		// load materials
 		for (String rawMat : config.getKeysForSection("materials", false)) {
-			materials.put(Mat.from(rawMat, 0), new BigDecimal(config.getString("materials." + rawMat, "0")));
+			materials.put(Mat.valueOf(rawMat), new BigDecimal(config.getString("materials." + rawMat, "0")));
 		}
 
 		// log

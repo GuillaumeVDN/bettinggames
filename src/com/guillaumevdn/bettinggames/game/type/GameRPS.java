@@ -171,7 +171,7 @@ public class GameRPS extends VersusGame {
 				choicesSlots.add(choice.getItem().getSlot());
 				gameGUI.setRegularItem(new ClickeableItem(choice.getItem()) {
 					@Override
-					public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+					public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 						PlayerStatus playerStatus = getStatus(player);
 						if (playerStatus != null && playerStatus.isAwaiting()) {
 							playerStatus.getChoices().add(choice);
@@ -181,7 +181,7 @@ public class GameRPS extends VersusGame {
 							player.closeInventory();
 							// return if everyone isn't over
 							if (status1.isAwaiting() || status2.isAwaiting()) {
-								return true;
+								return;
 							}
 							// equals
 							if (status1.getLastChoice().equals(status2.getLastChoice())) {
@@ -193,7 +193,7 @@ public class GameRPS extends VersusGame {
 								remainingAnswerTime = game.maxAnswerDelay;
 								status1.setAwaiting(true);
 								status2.setAwaiting(true);
-								return true;
+								return;
 							}
 							// get winner and looser
 							PlayerStatus winner = status1.getLastChoice().beats(status2.getLastChoice()) ? status1 : status2;
@@ -202,7 +202,7 @@ public class GameRPS extends VersusGame {
 							// stop the game if somebodu obviously won
 							if (status1.wins != status2.wins && ((double) status1.wins) / ((double) game.rounds) > 0.5D || ((double) status2.wins) / ((double) game.rounds) > 0.5D) {
 								end();
-								return true;
+								return;
 							}
 							// winner round
 							BGLocale.MSG_BETTINGGAMES_RPSROUNDWON.send(winner.getPlayer(), "{player}", looser.getPlayer().getName(), "{round}", round, "{winnerchoice}", winner.getLastChoice().getName(), "{looserchoice}", looser.getLastChoice().getName());
@@ -225,7 +225,6 @@ public class GameRPS extends VersusGame {
 								end();
 							}
 						}
-						return true;
 					}
 				});
 			}

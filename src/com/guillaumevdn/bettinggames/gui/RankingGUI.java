@@ -16,7 +16,6 @@ import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
@@ -122,11 +121,10 @@ public class RankingGUI extends GUI {
 			setPersistentItem(new ClickeableItem(new ItemData(BettingGames.inst().getRankingSelfPageItem().getId(), BettingGames.inst().getRankingSelfPageItem().getSlot(),
 					BettingGames.inst().getRankingSelfPageItem().getItemStack("{ranking}", whoRanking == -1 ? "/" : whoRanking))) {
 				@Override
-				public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 					if (whoPageIndex != -1 && pageIndex != whoPageIndex) {
 						open(player, whoPageIndex);
 					}
-					return true;
 				}
 			});
 		}
@@ -142,7 +140,7 @@ public class RankingGUI extends GUI {
 			final List<String> pointsDetail = new ArrayList<String>(), lorePointsDetail = new ArrayList<String>();
 			for (GameType gameType : Utils.asSortedList(gameTypes, gameTypeComparator)) {
 				int won = playerData.getWon(gameType), started = playerData.getStarted(gameType);
-				if (started > 0) {
+				if (started > 0 || won > 0) {
 					String winRate = Utils.round(((double) won) / ((double) started) * 100D);
 					pointsDetail.add(BGLocale.MISC_BETTINGGAMES_PLAYERPROFILEDETAIL.getLine("{name}", gameType.getName(), "{ranking}", rankings.get(playerUUID),
 							"{won}", won, "{started}", started, "{won_plural}", Utils.getPlural(won), "{started_plural}", Utils.getPlural(started), "{win_rate}", winRate));
@@ -152,10 +150,9 @@ public class RankingGUI extends GUI {
 			}
 			ClickeableItem item = new ClickeableItem(GUI.getPlayerHead(-1, "player_" + player.getName(), playerUUID.equals(who.getUniqueId()) ? "§6§l" : "§6", player.getName(), BGLocale.GUI_BETTINGGAMES_RANKINGPLAYERLORE.getLines("{ranking}", rankings.get(playerUUID), "{points}", players.get(playerUUID).getTotalWon(), "{detailed_points}", lorePointsDetail))) {
 				@Override
-				public boolean onClick(Player clicker, ClickType clickType, GUI gui, int pageIndex) {
+				public void onClick(Player clicker, ClickType clickType, GUI gui, int pageIndex) {
 					BGLocale.MISC_BETTINGGAMES_PLAYERPROFILE.send(clicker, "{player}", player.getName(), "{ranking}", rankings.get(playerUUID), "{total_points}", players.get(playerUUID).getTotalWon(), "{detailed_points}", pointsDetail);
 					clicker.closeInventory();
-					return true;
 				}
 			};
 			setRegularItem(item);

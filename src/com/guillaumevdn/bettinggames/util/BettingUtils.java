@@ -61,26 +61,26 @@ public class BettingUtils {
 		final GUI betGUI = new GUI(BettingGames.inst(), BGLocale.GUI_BETTINGGAMES_BETNAME.getLine(), 9, GUI.SLOTS_0_TO_8, false) {
 			private GUI thisBetGUI = this;
 			@Override
-			protected boolean onBottomInventoryClick(Player player, ItemStack item, int slot) {
+			protected void onBottomInventoryClick(Player player, ItemStack item, int slot) {
 				// can't bet items
 				if (!game.isBetItems()) {
-					return true;
+					return;
 				}
 				// null item
-				if (Mat.from(item).isAir()) {
-					return true;
+				if (Mat.fromItem(item).isAir()) {
+					return;
 				}
 				// can't bet
 				if (!BettingGames.inst().getBetItemsManager().canBet(item)) {
 					BGLocale.MSG_BETTINGGAMES_CANTBETITEM.send(player);
-					return true;
+					return;
 				}
 				// bet limit
 				BigDecimal betValue = bet.getValue();
 				BigDecimal itemValue = BettingGames.inst().getBetItemsManager().getStackValue(item);
 				if (betValue.add(itemValue).compareTo(game.getBetLimit()) > 0) {
 					BGLocale.MSG_BETTINGGAMES_ERRORMAXBETVALUE.send(player, "{current}", Utils.round(betValue), "{max}", Utils.round(game.getBetLimit()));
-					return true;
+					return;
 				}
 				// add bet
 				GUI.removeItem(player.getInventory(), item, item.getAmount());
@@ -88,7 +88,6 @@ public class BettingUtils {
 				game.updateMainGUIPlayerItem(player);
 				setItemsBetItem(player, game, bet, thisBetGUI, game.isBetMoney() ? 5 : 4);
 				BGLocale.MSG_BETTINGGAMES_ITEMADD.send(player, "{amount}", item.getAmount(), "{plural}", Utils.getPlural(item.getAmount()), "{value}", Utils.round(itemValue), "{current}", betValue.add(itemValue), "{max}", game.getBetLimit());
-				return true;
 			}
 			@Override
 			protected boolean onClose(List<Player> players, int pageIndex) {
@@ -118,7 +117,7 @@ public class BettingUtils {
 		betGUI.removeRegularItem(BettingGames.inst().getBetGuiItemMoney().getId());
 		betGUI.setRegularItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetGuiItemMoney().getId(), slot, BettingGames.inst().getBetGuiItemMoney().getItemStack("{current}", Utils.round(bet.getMoney()), "{max}", Utils.round(game.getBetLimit())))) {
 			@Override
-			public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+			public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 				// right-click : take money back
 				if (clickType.toString().contains("RIGHT")) {
 					BigDecimal money = bet.getMoney();
@@ -151,8 +150,6 @@ public class BettingUtils {
 					});
 					player.closeInventory();
 				}
-				// return
-				return true;
 			}
 		});
 	}
@@ -220,7 +217,7 @@ public class BettingUtils {
 		betGUI.removeRegularItem(BettingGames.inst().getBetGuiItemItems().getId());
 		betGUI.setRegularItem(new ClickeableItem(new ItemData(BettingGames.inst().getBetGuiItemItems().getId(), slot, BettingGames.inst().getBetGuiItemItems().getItemStack("{current}", Utils.round(bet.getValue().subtract(bet.getMoney())), "{max}", Utils.round(game.getBetLimit()), "{items_detail}", bet.describeItems()))) {
 			@Override
-			public boolean onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
+			public void onClick(Player player, ClickType clickType, GUI gui, int pageIndex) {
 				// right-click : take items back
 				if (clickType.toString().contains("RIGHT")) {
 					if (!bet.getItems().isEmpty()) {
@@ -235,8 +232,6 @@ public class BettingUtils {
 						BGLocale.MSG_BETTINGGAMES_ITEMSRESET.send(player, "{items}", count, "{plural}", Utils.getPlural(count), "{current}", 0, "{max}", Utils.round(game.getBetLimit()));
 					}
 				}
-				// return
-				return true;
 			}
 		});
 	}

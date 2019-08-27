@@ -164,7 +164,7 @@ public class GameJackpot extends DrawGame {
 						// move player if exists
 						else {
 							ClickeableItem neighbour = gameGUI.getItemInSlot(0, slot + 1);
-							if (!Mat.from(neighbour == null ? null : neighbour.getGUIStack()).isAir()) {
+							if (!Mat.fromItem(neighbour == null ? null : neighbour.getGUIStack()).isAir()) {
 								ItemData neighbourItem = neighbour.getItemData();
 								neighbourItem.setSlot(slot);
 								gameGUI.removeRegularItem(slot + 1, true);
