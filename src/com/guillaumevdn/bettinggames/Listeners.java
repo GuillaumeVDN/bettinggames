@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -13,6 +14,7 @@ import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
+import com.guillaumevdn.bettinggames.data.BGUser;
 import com.guillaumevdn.bettinggames.game.Game;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.game.type.GameBargamble;
@@ -100,6 +102,13 @@ public class Listeners implements Listener {
 					BGLocale.MSG_BETTINGGAMES_UNKNOWNBARGAMBLE.send(player, "{game}", gameId, "{item}", itemId);
 					return;
 				}
+				// cooldown
+				BGUser user = BGUser.get(player);
+				if (!user.ensureCanParticipate(game.getId(), game.getParticipationCooldown(), player)) {
+					event.setCancelled(true);
+					return;
+				}
+				user.setLastParticipation(game.getId(), System.currentTimeMillis(), true);
 				// calculate chances
 				List<BargambleChance> chances = new ArrayList<BargambleChance>();
 				for (BargambleChance chance : bargambleItem.getChances()) {
@@ -122,6 +131,22 @@ public class Listeners implements Listener {
 				// broadcast
 				if (game.getWinBroadcastMessage() != null && backPercentage >= 100d) {
 					game.getWinBroadcastMessage().broadcast("{player}", player.getName(), "{won}", Utils.round(newAmount) + "$");
+				}
+				// win commands
+				if (backPercentage >= 100d) {
+					if (game.getWinCommands() != null) {
+						for (String command : game.getWinCommands()) {
+							Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
+						}
+					}
+				}
+				// lose commands
+				else {
+					if (game.getLoseCommands() != null) {
+						for (String command : game.getLoseCommands()) {
+							Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
+						}
+					}
 				}
 			} catch (Throwable ignored) {}
 		}

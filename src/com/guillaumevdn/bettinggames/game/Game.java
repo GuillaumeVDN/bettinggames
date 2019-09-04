@@ -28,8 +28,11 @@ public abstract class Game {
 	protected Sound animationSound = null, winSound = Sound.ENTITY_PLAYER_LEVELUP, loseSound = Sound.BLOCK_ANVIL_BREAK;
 	protected BigDecimal betLimit, betMinMoney;
 	protected List<String> customCommands = new ArrayList<String>();
+	protected int participationCooldown = -1;
 	protected Perm permission = null;
 	protected Text winBroadcastMessage = null;
+	protected List<String> winCommands = null;
+	protected List<String> loseCommands = null;
 	private boolean betMoney, betItems;
 	protected Map<UUID, Map<String, Bet>> players = new HashMap<UUID, Map<String, Bet>>();
 
@@ -80,6 +83,8 @@ public abstract class Game {
 				customCommands.add(command.toLowerCase());
 			}
 		}
+		// cooldown
+		this.participationCooldown = config.getInt(path + ".participation_cooldown", -1);
 		// permission
 		if (config.contains(path + ".permission")) {
 			permission = new Perm(null, config.getString(path + ".permission", null));
@@ -87,6 +92,14 @@ public abstract class Game {
 		// win broadcast message
 		if (config.contains(path + ".win_broadcast_message")) {
 			winBroadcastMessage = new Text("en_US", config.getListFormatted(path + ".win_broadcast_message", null));
+		}
+		// win commands
+		if (config.contains(path + ".win_commands")) {
+			winCommands = config.getListFormatted(path + ".win_commands", null);
+		}
+		// lose commands
+		if (config.contains(path + ".lose_commands")) {
+			winCommands = config.getListFormatted(path + ".win_commands", null);
 		}
 		// bet money
 		betMoney = config.getBoolean(path + ".bet_money", true);
@@ -135,6 +148,10 @@ public abstract class Game {
 	public List<String> getCustomCommands() {
 		return customCommands;
 	}
+	
+	public int getParticipationCooldown() {
+		return participationCooldown;
+	}
 
 	public Perm getPermission() {
 		return permission;
@@ -142,6 +159,14 @@ public abstract class Game {
 	
 	public Text getWinBroadcastMessage() {
 		return winBroadcastMessage;
+	}
+	
+	public List<String> getWinCommands() {
+		return winCommands;
+	}
+	
+	public List<String> getLoseCommands() {
+		return loseCommands;
 	}
 
 	public boolean isBetItems() {

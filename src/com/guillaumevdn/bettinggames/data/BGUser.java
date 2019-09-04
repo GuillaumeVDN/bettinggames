@@ -5,24 +5,32 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
-
+import com.guillaumevdn.gcore.GLocale;
 import com.guillaumevdn.gcore.data.UserInfo;
 import com.guillaumevdn.gcore.lib.data.DataElement;
 import com.guillaumevdn.gcore.lib.data.mysql.Query;
 import com.guillaumevdn.gcore.lib.util.Utils;
 
 public class BGUser extends DataElement {
+	
+	// get
+	public static BGUser get(Object param) {
+		return BettingGames.inst().getData().getUsers().getElement(param);
+	}
 
 	// fields and constructor
 	private UserInfo user;
-	private List<ItemStack> itemWithdrawal = new ArrayList<ItemStack>();
+	private List<ItemStack> itemWithdrawal = new ArrayList<>();
+	private Map<String, Long> lastParticipation = new HashMap<>();
 
 	BGUser(UserInfo user) {
 		this.user = user;
@@ -57,6 +65,33 @@ public class BGUser extends DataElement {
 		if (player != null && !itemWithdrawal.isEmpty()) {
 			BGLocale.MSG_BETTINGGAMES_WITHDRAWALREMINDER.send(player, "{items}", itemWithdrawal.size(), "{plural}", Utils.getPlural(itemWithdrawal.size()));
 		}
+	}
+
+	public Map<String, Long> getLastParticipation() {
+		return lastParticipation;
+	}
+
+	public boolean ensureCanParticipate(String gameId, int cooldown, Player notify) {
+		if (cooldown <= 0) {
+			return true;
+		}
+		Long last = lastParticipation.get(gameId.toLowerCase());
+		if (last == null) {
+			return true;
+		}
+		long millis = Utils.getSecondsInMillis(cooldown), diff = System.currentTimeMillis() - last;
+		if (diff < millis) {
+			if (notify != null) {
+				GLocale.MSG_GENERIC_COOLDOWN.send(notify, "{time}", Utils.formatDurationMillis(millis - diff));
+			}
+			return false;
+		}
+		return true;
+	}
+	
+	public void setLastParticipation(String gameId, long last, boolean push) {
+		lastParticipation.put(gameId.toLowerCase(), last);
+		if (push) pushAsync();
 	}
 
 	// data

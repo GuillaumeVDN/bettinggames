@@ -3,12 +3,14 @@ package com.guillaumevdn.bettinggames.game.type;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
+import com.guillaumevdn.bettinggames.data.BGUser;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.game.VersusGame;
 import com.guillaumevdn.bettinggames.util.Bet;
@@ -157,9 +159,28 @@ public class GameCoinFlip extends VersusGame {
 						if (game.winBroadcastMessage != null) {
 							game.winBroadcastMessage.broadcast("{player}", winner.getName(), "{won}", getBet().describe(game.isBetMoney(), game.isBetItems()));
 						}
+						if (game.winCommands != null) {
+							for (String command : game.winCommands) {
+								Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", winner.getName()));
+							}
+						}
 						// looser
 						BGLocale.MSG_BETTINGGAMES_COINFLIPLOST.send(looser, "{lost}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", winner.getName());
 						if (looser.isOnline()) game.getLoseSound().play(looser.getPlayer());
+						if (game.getLoseCommands() != null) {
+							for (String command : game.getLoseCommands()) {
+								Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", looser.getName()));
+							}
+						}
+						// update cooldowns
+						List<BGUser> push = new ArrayList<>();
+						for (OfflinePlayer pl : Utils.asList(winner, looser)) {
+							BGUser user = BGUser.get(pl);
+							if (user != null) {
+								user.setLastParticipation(game.getId(), System.currentTimeMillis(), false);
+							}
+						}
+						if (!push.isEmpty()) BettingGames.inst().getData().getUsers().pushAsync(push);
 						// change item and borders
 						gameGUI.removeRegularItem(22, true);
 						gameGUI.setRegularItem(new ClickeableItem(GUI.getPlayerHead(22, winner.getName(), null)));

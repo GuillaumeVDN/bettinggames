@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -12,6 +13,7 @@ import org.bukkit.event.inventory.ClickType;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
+import com.guillaumevdn.bettinggames.data.BGUser;
 import com.guillaumevdn.bettinggames.game.Game;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.Bet;
@@ -258,10 +260,25 @@ public class GameUpgrade extends Game implements Listener {
 							if (game.winBroadcastMessage != null) {
 								game.winBroadcastMessage.broadcast("{player}", player.getName(), "{won}", new Bet(BigDecimal.ZERO, Utils.asList(result.getResult().getItemStack())).describe(false, true));
 							}
+							if (game.winCommands != null) {
+								for (String command : game.winCommands) {
+									Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
+								}
+							}
 						}
 						// lost
 						else {
 							BGLocale.MSG_BETTINGGAMES_UPGRADELOST.send(player);
+							if (game.getLoseCommands() != null) {
+								for (String command : game.getLoseCommands()) {
+									Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getPlayer().getName()));
+								}
+							}
+						}
+						// update cooldown
+						BGUser user = BGUser.get(player);
+						if (user != null) {
+							user.setLastParticipation(game.getId(), System.currentTimeMillis(), true);
 						}
 						// stop
 						stop();

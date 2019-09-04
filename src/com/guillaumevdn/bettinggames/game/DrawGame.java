@@ -13,6 +13,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import com.guillaumevdn.bettinggames.BettingGames;
+import com.guillaumevdn.bettinggames.data.BGUser;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
@@ -76,6 +77,12 @@ public abstract class DrawGame extends Game implements Listener {
 		mainGUI.setPersistentItem(new ClickeableItem(BettingGames.inst().getBetItem()) {
 			@Override
 			public void onClick(final Player player, ClickType clickType, GUI gui, int pageIndex) {
+				// cooldown
+				BGUser user = BGUser.get(player);
+				if (!user.ensureCanParticipate(DrawGame.this.getId(), getParticipationCooldown(), player)) {
+					return;
+				}
+				// take bet
 				takeBet(player);
 			}
 		});
@@ -241,7 +248,16 @@ public abstract class DrawGame extends Game implements Listener {
 		}
 		// players
 		runningPlayers.clear();
-		runningPlayers.putAll(players);
+		players.forEach((player, bets) -> {
+			if (!bets.isEmpty()) {
+				for (Bet bet : bets.values()) {
+					if (!bet.isEmpty()) {
+						runningPlayers.put(player, bets);
+						return;
+					}
+				}
+			}
+		});
 		List<UUID> pls = Utils.asList(players.keySet());
 		players.clear();
 		for (UUID pl : pls) {
