@@ -11,6 +11,7 @@ import org.bukkit.event.inventory.ClickType;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
+import com.guillaumevdn.bettinggames.data.BGUser;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
 import com.guillaumevdn.bettinggames.util.MainAnimationTask;
@@ -60,6 +61,12 @@ public abstract class VersusGame extends Game implements Listener {
 		mainGUI.setPersistentItem(new ClickeableItem(BettingGames.inst().getBetItem()) {
 			@Override
 			public void onClick(final Player bettor, ClickType clickType, GUI gui, int pageIndex) {
+				// cooldown
+				BGUser user = BGUser.get(bettor);
+				if (!user.ensureCanParticipate(VersusGame.this.getId(), getParticipationCooldown(), bettor)) {
+					return;
+				}
+				// take bet
 				BettingUtils.takeBet(bettor, VersusGame.this);
 			}
 		});
@@ -86,6 +93,11 @@ public abstract class VersusGame extends Game implements Listener {
 					// challenge himself
 					if (player.equals(betPlayer)) {
 						BGLocale.MSG_BETTINGGAMES_CANTCHALLENGESELF.send(player);
+						return;
+					}
+					// cooldown
+					BGUser user = BGUser.get(player);
+					if (!user.ensureCanParticipate(VersusGame.this.getId(), getParticipationCooldown(), player)) {
 						return;
 					}
 					// money to take

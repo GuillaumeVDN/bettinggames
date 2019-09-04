@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -13,11 +14,11 @@ import org.bukkit.scheduler.BukkitTask;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
+import com.guillaumevdn.bettinggames.data.BGUser;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.game.VersusGame;
 import com.guillaumevdn.bettinggames.util.Bet;
 import com.guillaumevdn.bettinggames.util.BettingUtils;
-
 import com.guillaumevdn.gcore.GCore;
 import com.guillaumevdn.gcore.lib.configuration.YMLConfiguration;
 import com.guillaumevdn.gcore.lib.gui.ClickeableItem;
@@ -256,9 +257,28 @@ public class GameRPS extends VersusGame {
 			if (game.winBroadcastMessage != null) {
 				game.winBroadcastMessage.broadcast("{player}", winner.getPlayer().getName(), "{won}", getBet().describe(game.isBetMoney(), game.isBetItems()));
 			}
+			if (game.winCommands != null) {
+				for (String command : game.winCommands) {
+					Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", winner.getPlayer().getName()));
+				}
+			}
 			// looser
 			BGLocale.MSG_BETTINGGAMES_RPSLOST.send(looser.getPlayer(), "{lost}", getBet().describe(game.isBetMoney(), game.isBetItems()), "{player}", winner.getPlayer().getName(), "{round}", round, "{score}", winnerCount + "/" + looserCount);
 			if (looser.getPlayer().isOnline()) game.getLoseSound().play(looser.getPlayer().getPlayer());
+			if (game.getLoseCommands() != null) {
+				for (String command : game.getLoseCommands()) {
+					Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", looser.getPlayer().getName()));
+				}
+			}
+			// update cooldowns
+			List<BGUser> push = new ArrayList<>();
+			Utils.asList(winner, looser).forEach(pl -> {
+				BGUser user = BGUser.get(pl);
+				if (user != null) {
+					user.setLastParticipation(game.getId(), System.currentTimeMillis(), false);
+				}
+			});
+			if (!push.isEmpty()) BettingGames.inst().getData().getUsers().pushAsync(push);
 			// stop
 			stop();
 		}

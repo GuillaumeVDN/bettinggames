@@ -6,12 +6,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
+import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import com.guillaumevdn.bettinggames.BGLocale;
 import com.guillaumevdn.bettinggames.BettingGames;
+import com.guillaumevdn.bettinggames.data.BGUser;
 import com.guillaumevdn.bettinggames.game.DrawGame;
 import com.guillaumevdn.bettinggames.game.GameType;
 import com.guillaumevdn.bettinggames.util.Bet;
@@ -129,6 +131,11 @@ public class GameJackpot extends DrawGame {
 					if (winBroadcastMessage != null) {
 						winBroadcastMessage.broadcast("{player}", offlineWinner.getName(), "{won}", bet.describe(isBetMoney(), isBetItems()));
 					}
+					if (winCommands != null) {
+						for (String command : winCommands) {
+							Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", offlineWinner.getName()));
+						}
+					}
 					// loosers
 					for (UUID player : getRunningPlayers().keySet()) {
 						if (!player.equals(currentPlayer)) {
@@ -136,9 +143,22 @@ public class GameJackpot extends DrawGame {
 							BGLocale.MSG_BETTINGGAMES_JACKPOTLOST.send(looser, "{lost}", getRunningBet(looser).describe(isBetMoney(), isBetItems()), "{winner}", offlineWinner.getName());
 							Player onlineLooser = Utils.getPlayer(looser);
 							if (onlineLooser != null) getLoseSound().play(onlineLooser);
-							break;
+							if (getLoseCommands() != null) {
+								for (String command : getLoseCommands()) {
+									Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", onlineLooser.getName()));
+								}
+							}
 						}
 					}
+					// update cooldowns
+					List<BGUser> push = new ArrayList<>();
+					getRunningPlayers().keySet().forEach(pl -> {
+						BGUser user = BGUser.get(pl);
+						if (user != null) {
+							user.setLastParticipation(GameJackpot.this.getId(), System.currentTimeMillis(), false);
+						}
+					});
+					if (!push.isEmpty()) BettingGames.inst().getData().getUsers().pushAsync(push);
 					// change borders
 					BettingUtils.changeBorders(gameGUI, Utils.asList(4, 13, 22));
 					// stop
