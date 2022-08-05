@@ -1,0 +1,11 @@
+COPYRIGHT 2015-2022 GUILLAUME 'GuillaumeVDN'/'PYRRH4' VANDENNEUCKER, ALL RIGHTS RESERVED.
+By using this software, you agree to the following.
+
+Permission is GRANTED to any person who BOUGHT a copy of this software, through spigotmc.org or through an exchange concluded with the authors or copyright holders, to use it.
+Permission is DENIED to any person who obtained copies or portions of the software, through any other way, to use it.
+Permission is DENIED to anyone, except the authors or copyright holders, to decompile, copy, modify, merge, publish, distribute or sell copies or portions of the software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The above copyright notice is applicable for all copies or portions of the software.

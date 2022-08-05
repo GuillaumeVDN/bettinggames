@@ -1,0 +1,41 @@
+# display
+name: BettingGames
+description: Casino games, inspired by CS:GO gambling
+author: GuillaumeVDN
+website: www.guillaumevdn.com
+# techy
+version: 2.4.0
+api-version: 1.13
+main: com.guillaumevdn.bettinggames.BettingGames
+depend: [GCore]
+# commands
+commands:
+  bettinggames:
+    aliases: [casino,bg,bet,betgames,betting]
+    description: 'Bet, play, and win'
+# permissions
+permissions:
+  # (super)
+  bettinggames.*:
+    default: op
+    children:
+      # bettinggames.admin (mainly allow usage of admin commands)
+      bettinggames.admin:
+        default: op
+      # (super)
+      bettinggames.command.*:
+        default: op
+        children:
+          # ----- COMMANDS -----
+          bettinggames.command.directmenu:
+            default: true
+          bettinggames.command.menu:
+            default: op
+          bettinggames.command.menu.others:
+            default: op
+          bettinggames.command.top:
+            default: true
+          bettinggames.command.top.games:
+            default: true
+          bettinggames.command.edit:
+            default: op
